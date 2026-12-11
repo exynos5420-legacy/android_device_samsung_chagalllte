@@ -115,3 +115,6 @@ BOARD_PROVIDES_LIBRIL := true
 BOARD_MODEM_TYPE := xmm7260
 BOARD_RIL_HEADER_PATH := device/samsung/chagalllte/include
 BOARD_GPS_HEADER_PATH := device/samsung/chagalllte/include
+
+# KitKat Mali GLES blob: KitKat fence entry points on ICS ANativeWindow
+BOARD_USES_ANW_FENCE_COMPAT := true
