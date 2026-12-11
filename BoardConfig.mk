@@ -56,10 +56,12 @@ TARGET_PROVIDES_INIT_RC := false
 # mali/; relies on BOARD_USES_ANW_FENCE_COMPAT below). CHAGALLLTE_USE_MALI=false
 # for software GLES (libagl).
 CHAGALLLTE_USE_MALI ?= true
-USE_OPENGL_RENDERER := false
 ifeq ($(CHAGALLLTE_USE_MALI),true)
 BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl-mali.cfg
+# hardware-accelerated app drawing (libhwui) on Mali
+USE_OPENGL_RENDERER := true
 else
+USE_OPENGL_RENDERER := false
 BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl.cfg
 endif
 TARGET_USES_GL_VENDOR_EXTENSIONS := false
