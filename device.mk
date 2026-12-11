@@ -190,3 +190,7 @@ PRODUCT_COPY_FILES += \
 # lpm (off-mode charging) needs libsuspend (from JB system/core)
 PRODUCT_PACKAGES += \
     libsuspend
+
+# Exynos OMX codec blobs (lib/omx) link against the resource manager
+PRODUCT_PACKAGES += \
+    libExynosOMX_Resourcemanager
