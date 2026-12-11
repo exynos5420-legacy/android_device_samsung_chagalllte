@@ -90,6 +90,8 @@ on boot
     # Backlight / power
     chown system system /sys/class/backlight/panel/brightness
     chmod 0664 /sys/class/backlight/panel/brightness
+    chown system system /sys/class/sec/sec_touchkey/brightness
+    chmod 0664 /sys/class/sec/sec_touchkey/brightness
 
 on post-fs
     # WiFi

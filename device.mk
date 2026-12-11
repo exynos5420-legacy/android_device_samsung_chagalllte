@@ -66,3 +66,7 @@ PRODUCT_COPY_FILES += \
 # Storage: GBSDCARD as /mnt/sdcard via vold
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/vold.fstab:system/etc/vold.fstab
+
+# Lights: panel backlight + touch key backlight
+PRODUCT_PACKAGES += \
+    lights.universal5420
