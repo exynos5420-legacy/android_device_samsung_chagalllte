@@ -71,3 +71,6 @@ BOARD_AVOID_DRAW_TEXTURE_EXTENSION := true
 
 # KitKat blobs (e.g. libak09911c) take __android_log_* from libcutils
 BOARD_NEEDS_CUTILS_LOG := true
+
+# UMS through the android_usb gadget's mass_storage function
+TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/class/android_usb/android0/f_mass_storage/lun%d/file"
