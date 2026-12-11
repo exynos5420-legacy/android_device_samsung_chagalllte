@@ -33,6 +33,7 @@ PRODUCT_COPY_FILES += \
 # Ramdisk
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir-ics/init.universal5420.rc:root/init.universal5420.rc \
+    $(LOCAL_PATH)/configs/bt_hciattach.sh:system/bin/bt_hciattach.sh \
     $(LOCAL_PATH)/rootdir-ics/init.universal5420.usb.rc:root/init.universal5420.usb.rc \
     $(LOCAL_PATH)/rootdir-ics/ueventd.universal5420.rc:root/ueventd.universal5420.rc \
     $(LOCAL_PATH)/rootdir-ics/init.sensors.sh:system/etc/init.sensors.sh

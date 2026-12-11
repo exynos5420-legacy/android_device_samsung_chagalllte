@@ -73,6 +73,10 @@ on boot
     chmod 0660 /sys/class/rfkill/rfkill0/state
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
+    # the efs copy is radio-only; bt_hciattach.sh passes it to patchram
+    copy /efs/bluetooth/bt_addr /data/misc/bluetoothd/bt_addr
+    chown bluetooth bluetooth /data/misc/bluetoothd/bt_addr
+    chmod 0640 /data/misc/bluetoothd/bt_addr
 
 # SENSORS
 # Accelerometer_sensor
@@ -201,10 +205,7 @@ service sensors_perms /system/bin/sh /system/etc/init.sensors.sh
 
 # BCM4354: load the patchram and attach the H4 line discipline;
 # bluedroid's bt_enable() powers the chip via rfkill and starts this
-service hciattach /system/bin/brcm_patchram_plus --enable_hci --enable_lpm \
-    --no2bytes --tosleep=50000 --baudrate 3000000 --use_baudrate_for_download \
-    --patchram /system/vendor/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd \
-    /dev/ttySAC0
+service hciattach /system/bin/sh /system/bin/bt_hciattach.sh
     class main
     user bluetooth
     group bluetooth net_bt_admin
