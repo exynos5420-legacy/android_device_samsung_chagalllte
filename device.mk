@@ -70,3 +70,27 @@ PRODUCT_COPY_FILES += \
 # Lights: panel backlight + touch key backlight
 PRODUCT_PACKAGES += \
     lights.universal5420
+
+# RIL: XMM7260 via the KitKat libsec-ril blob, Samsung libril (ril/), GB rild
+PRODUCT_PACKAGES += \
+    libril \
+    librilutils \
+    rild \
+    libsecril-client \
+    libsecril-client-sap
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/lib/libsec-ril.so:system/lib/libsec-ril.so \
+    $(LOCAL_PATH)/prebuilt/lib/libsecnativefeature.so:system/lib/libsecnativefeature.so \
+    $(LOCAL_PATH)/prebuilt/sbin/cbd:root/sbin/cbd \
+    $(LOCAL_PATH)/rootdir/init.baseband.rc:root/init.baseband.rc \
+    frameworks/base/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    rild.libpath=/system/lib/libsec-ril.so \
+    rild.libargs=-d /dev/ttyS0 \
+    ro.telephony.ril_class=chagalllteRIL \
+    ro.telephony.default_network=9 \
+    ro.ril.telephony.mqanelements=6 \
+    ro.ril.gprsclass=10 \
+    ro.ril.hsxpa=1

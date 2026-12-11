@@ -74,3 +74,8 @@ BOARD_NEEDS_CUTILS_LOG := true
 
 # UMS through the android_usb gadget's mass_storage function
 TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/class/android_usb/android0/f_mass_storage/lun%d/file"
+
+# RIL: Samsung libril (device ril/) for the KitKat libsec-ril blob
+BOARD_PROVIDES_LIBRIL := true
+BOARD_MODEM_TYPE := xmm7260
+BOARD_RIL_HEADER_PATH := device/samsung/chagalllte/include
