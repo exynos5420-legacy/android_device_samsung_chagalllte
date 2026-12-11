@@ -24,7 +24,6 @@ ro.hwui.text_large_cache_width=2048
 ro.hwui.text_large_cache_height=1024
 
 # USB
-persist.sys.usb.config=mtp
 
 # Radio
 rild.libpath=/system/lib/libsec-ril.so

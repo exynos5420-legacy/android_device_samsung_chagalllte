@@ -130,9 +130,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     hwui.render_dirty_regions=false \
     keyguard.no_require_sim=true
 
-# USB: adb on by default for bring-up
+# USB: adb on by default for bring-up (post_process_props appends ",adb"
+# because ro.debuggable=1; insecure adbd via ro.secure=0)
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    persist.sys.usb.config=mtp,adb \
+    persist.sys.usb.config=mtp \
     ro.secure=0 \
     ro.adb.secure=0 \
     ro.debuggable=1
@@ -213,8 +214,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(foreach f,$(notdir $(wildcard $(VENDOR_PATH)/media/*)),$(VENDOR_PATH)/media/$(f):system/media/$(f))
 
-# Exynos MFC OMX codecs (load via libExynosOMX_Resourcemanager; stagefright
-# registration still to do)
-PRODUCT_COPY_FILES += \
-    $(foreach f,AVC.Decoder AVC.Encoder MPEG4.Decoder MPEG4.Encoder VP8.Decoder VP8.Encoder,\
-        $(VENDOR_PATH)/lib/omx/libOMX.Exynos.$(f).so:system/lib/omx/libOMX.Exynos.$(f).so)
+# Exynos MFC OMX codec blobs: not copied yet. Their install paths are the
+# hardware/samsung_slsi/openmax source modules', which a copy would pull into
+# the build (not ICS ready); add with the stagefright registration.

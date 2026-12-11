@@ -1471,6 +1471,14 @@ static char * adev_get_parameters(const struct audio_hw_device *dev,
     return strdup("");
 }
 
+/* ICS AudioFlinger picks the HAL for a route with this (no NULL check):
+ * everything but A2DP, which audio.a2dp handles */
+static uint32_t adev_get_supported_devices(const struct audio_hw_device *dev)
+{
+    return (AUDIO_DEVICE_OUT_ALL & ~AUDIO_DEVICE_OUT_ALL_A2DP) |
+           AUDIO_DEVICE_IN_ALL;
+}
+
 static int adev_init_check(const struct audio_hw_device *dev)
 {
     return 0;
@@ -1706,6 +1714,7 @@ static int adev_open(const hw_module_t* module, const char* name,
     adev->hw_device.common.module = (struct hw_module_t *) module;
     adev->hw_device.common.close = adev_close;
 
+    adev->hw_device.get_supported_devices = adev_get_supported_devices;
     adev->hw_device.init_check = adev_init_check;
     adev->hw_device.set_voice_volume = adev_set_voice_volume;
     adev->hw_device.set_master_volume = adev_set_master_volume;
