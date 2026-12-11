@@ -2,6 +2,7 @@
 # ICS init has no fs_mgr / mount_all: partitions are mounted explicitly.
 
 import init.universal5420.usb.rc
+import init.baseband.rc
 
 on early-init
     write /sys/block/mmcblk0/queue/scheduler noop

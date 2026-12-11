@@ -125,12 +125,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.opengles.version=65536 \
     debug.sf.hw=0 \
     hwui.render_dirty_regions=false \
-    keyguard.no_require_sim=true \
-    ro.carrier=wifi-only
-
-# Phase 1 has no radio: boot as wifi-only
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.radio.noril=yes
+    keyguard.no_require_sim=true
 
 # USB: adb on by default for bring-up
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
@@ -165,3 +160,17 @@ PRODUCT_COPY_FILES += \
     frameworks/base/data/etc/android.hardware.camera.xml:system/etc/permissions/android.hardware.camera.xml \
     frameworks/base/data/etc/android.hardware.camera.front.xml:system/etc/permissions/android.hardware.camera.front.xml \
     frameworks/base/data/etc/android.hardware.camera.autofocus.xml:system/etc/permissions/android.hardware.camera.autofocus.xml
+
+# RIL: XMM7260 via the KK libsec-ril blob, CM11 Samsung libril, rild
+PRODUCT_PACKAGES += \
+    libril \
+    librilutils \
+    rild \
+    libsecril-client \
+    libsecril-client-sap
+
+PRODUCT_COPY_FILES += \
+    vendor/samsung/chagalllte/proprietary/lib/libsec-ril.so:system/lib/libsec-ril.so \
+    vendor/samsung/chagalllte/proprietary/sbin/cbd:root/sbin/cbd \
+    $(LOCAL_PATH)/rootdir-ics/init.baseband.rc:root/init.baseband.rc \
+    frameworks/base/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml

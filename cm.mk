@@ -12,6 +12,10 @@ $(call inherit-product, device/samsung/chagalllte/full_chagalllte.mk)
 # Inherit common CM stuff (no radio in phase 1)
 $(call inherit-product, vendor/cm/config/common_full_tablet_wifionly.mk)
 
+# LTE: APNs, SPN list, STK and SMS
+$(call inherit-product, vendor/cm/config/gsm.mk)
+PRODUCT_PACKAGES += Mms
+
 PRODUCT_NAME := cm_chagalllte
 PRODUCT_DEVICE := chagalllte
 PRODUCT_BRAND := samsung

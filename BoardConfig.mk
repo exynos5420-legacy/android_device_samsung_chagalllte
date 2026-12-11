@@ -109,3 +109,8 @@ WIFI_DRIVER_FW_PATH_P2P          := "/system/etc/wifi/bcmdhd_sta.bin"
 
 # inherit from the proprietary version
 -include vendor/samsung/chagalllte/BoardConfigVendor.mk
+
+# RIL: CM11 Samsung libril for the XMM7260 and the KK libsec-ril blob
+BOARD_PROVIDES_LIBRIL := true
+BOARD_MODEM_TYPE := xmm7260
+BOARD_RIL_HEADER_PATH := device/samsung/chagalllte/include
