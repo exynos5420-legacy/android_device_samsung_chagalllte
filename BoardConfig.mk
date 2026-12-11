@@ -28,7 +28,8 @@ TARGET_PROVIDES_INIT_RC := true
 # screen, so the stock gralloc pans between two buffers
 BOARD_EGL_CFG := $(LOCAL_PATH)/egl.cfg
 
-BOARD_USES_GENERIC_AUDIO := true
+BOARD_USES_GENERIC_AUDIO := false
+CHAGALLLTE_GB_AUDIO := true
 USE_CAMERA_STUB := true
 BOARD_HAVE_BLUETOOTH := true
 BOARD_HAVE_BLUETOOTH_BCM := true

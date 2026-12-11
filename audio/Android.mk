@@ -10,5 +10,6 @@ CHAGALLLTE_AUDIO_INCLUDES := \
     $(CHAGALLLTE_AUDIO)/speexresampler/include
 
 ifeq ($(CHAGALLLTE_GB_AUDIO),true)
+CHAGALLLTE_AUDIO_CFLAGS := -include $(CHAGALLLTE_AUDIO)/include/alog_compat.h
 include $(call all-makefiles-under,$(CHAGALLLTE_AUDIO))
 endif

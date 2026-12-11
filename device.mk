@@ -48,3 +48,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \
     $(LOCAL_PATH)/keylayout/sec_touchkey.kl:system/usr/keylayout/sec_touchkey.kl
+
+# Audio: the CM9 port's tinyalsa HAL under a GB libaudio wrapper
+PRODUCT_PACKAGES += \
+    audio.universal5420 \
+    libaudio \
+    libaudiopolicy \
+    mixer_paths.xml \
+    tinymix
