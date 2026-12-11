@@ -17,6 +17,7 @@
 
 #include <utils/Log.h>
 #include <utils/String8.h>
+#include <utils/CallStack.h>
 #include <hardware_legacy/AudioHardwareInterface.h>
 
 #include "hal_shim.h"
@@ -124,14 +125,23 @@ public:
         shim_out *out = NULL;
 
         int err = shim_open_output(mDev, devices, &fmt, &ch, &rate, &out);
-        if (format) *format = fmt;
-        if (channels) *channels = outChannelsFromHal(ch);
-        if (sampleRate) *sampleRate = rate;
-        if (status) *status = err;
         if (err || !out) {
-            LOGE("open_output_stream(devices 0x%x) failed: %d", devices, err);
+            if (status) *status = err;
+            LOGE("open_output_stream(devices 0x%x, fmt %d, ch 0x%x, rate %u) failed: %d",
+                 devices, format ? *format : -1, channels ? *channels : 0,
+                 sampleRate ? *sampleRate : 0, err);
+            CallStack cs;
+            cs.update();
+            cs.dump("open_output_stream failed: ");
             return NULL;
         }
+        /* report what the stream really is: the HAL may leave the requested
+         * values (e.g. 0 or mono) in place, and AudioFlinger makes anything
+         * but 16-bit stereo a direct output that rejects ordinary tracks */
+        if (format) *format = shim_out_format(out);
+        if (channels) *channels = outChannelsFromHal(shim_out_channels(out));
+        if (sampleRate) *sampleRate = shim_out_rate(out);
+        if (status) *status = NO_ERROR;
         return new AudioStreamOutHAL(mDev, out);
     }
     virtual void closeOutputStream(AudioStreamOut *out) { delete out; }

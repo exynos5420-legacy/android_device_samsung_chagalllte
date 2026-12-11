@@ -70,6 +70,10 @@ static int ril_set_wb_amr_callback(void *ril_client,
 
 static int ril_connect_if_required(struct ril_handle *ril)
 {
+    /* no libsecril-client (or it failed to load): no call audio, no crash */
+    if (!ril || !ril->handle || !ril->client || !_ril_is_connected || !_ril_connect)
+        return -1;
+
     if (_ril_is_connected(ril->client))
         return 0;
 
