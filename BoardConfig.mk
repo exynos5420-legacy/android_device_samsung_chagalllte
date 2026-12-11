@@ -23,6 +23,8 @@ BOARD_VENDOR := samsung
 TARGET_BOARD_PLATFORM := exynos5
 # Not exynos5250, so hardware/samsung/exynos5 (5250 HALs) is not built
 TARGET_SOC := exynos5420
+# CM11-era Samsung LSI userspace (gscaler, v4l2, ion_exynos, OMX)
+TARGET_SLSI_VARIANT := insignal
 
 # Architecture
 TARGET_ARCH_VARIANT := armv7-a-neon
