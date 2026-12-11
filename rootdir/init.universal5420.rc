@@ -1,0 +1,29 @@
+# CM7 (GB) device init for chagalllte / universal5420
+
+on early-init
+    write /sys/block/mmcblk0/queue/scheduler noop
+    write /sys/block/mmcblk0/queue/read_ahead_kb 512
+
+on init
+    mkdir /efs 0771 radio system
+
+on fs
+    mount ext4 /dev/block/platform/dw_mmc.0/by-name/EFS /efs wait nosuid nodev noatime noauto_da_alloc
+    chown radio system /efs
+    chmod 0771 /efs
+
+on boot
+    # USB: GB's adbd uses /dev/android_adb; set up the android_usb gadget
+    # (the 3.4 kernel has no gadget auto-enable)
+    write /sys/class/android_usb/android0/enable 0
+    write /sys/class/android_usb/android0/idVendor 04e8
+    write /sys/class/android_usb/android0/idProduct 6860
+    write /sys/class/android_usb/android0/iManufacturer samsung
+    write /sys/class/android_usb/android0/iProduct SM-T805
+    write /sys/class/android_usb/android0/functions mtp,adb
+    write /sys/class/android_usb/android0/enable 1
+    start adbd
+
+    # Backlight / power
+    chown system system /sys/class/backlight/panel/brightness
+    chmod 0664 /sys/class/backlight/panel/brightness

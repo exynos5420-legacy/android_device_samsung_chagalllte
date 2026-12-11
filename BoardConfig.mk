@@ -1,0 +1,47 @@
+# CM7 (Gingerbread 2.3.7) board config for the Galaxy Tab S 10.5 LTE
+# (SM-T805, chagalllte, Exynos 5420). Kernel: the CM9 port's 3.4 zImage.
+
+LOCAL_PATH := device/samsung/chagalllte
+
+BOARD_VENDOR := samsung
+TARGET_BOARD_PLATFORM := exynos5
+TARGET_BOOTLOADER_BOARD_NAME := universal5420
+TARGET_OTA_ASSERT_DEVICE := chagalllte,SM-T805
+
+TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+ARCH_ARM_HAVE_TLS_REGISTER := true
+
+TARGET_NO_BOOTLOADER := true
+TARGET_NO_RADIOIMAGE := true
+
+TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/prebuilt/zImage
+BOARD_KERNEL_BASE := 0x10000000
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_KERNEL_CMDLINE := console=ttySAC2,115200 androidboot.hardware=universal5420
+
+# Own init.rc: GB's mounts yaffs2/MTD
+TARGET_PROVIDES_INIT_RC := true
+
+# Software GL (libagl) to start with; fb0 has a double-height virtual
+# screen, so the stock gralloc pans between two buffers
+BOARD_EGL_CFG := $(LOCAL_PATH)/egl.cfg
+
+BOARD_USES_GENERIC_AUDIO := true
+USE_CAMERA_STUB := true
+BOARD_HAVE_BLUETOOTH := false
+
+BOARD_BOOTIMAGE_PARTITION_SIZE := 8388608
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 9639936
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2506096640
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 12629049344
+BOARD_FLASH_BLOCK_SIZE := 4096
+TARGET_USERIMAGES_USE_EXT4 := true
+
+BOARD_HAS_NO_MISC_PARTITION := true
+BOARD_HAS_NO_SELECT_BUTTON := true
+BOARD_HAS_LARGE_FILESYSTEM := true
+BOARD_USES_MMCUTILS := true
+BOARD_VOLD_EMMC_SHARES_DEV_MAJOR := true
+BOARD_VOLD_MAX_PARTITIONS := 32
