@@ -61,14 +61,19 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     lights.universal5420
 
-# Audio (stub until an ICS tinyalsa HAL is ported)
+# Audio: CM11 tinyalsa HAL ported to the ICS (v0) API in audio-ics/
 PRODUCT_PACKAGES += \
-    audio.primary.default \
+    audio.primary.universal5420 \
     audio_policy.default \
     audio.a2dp.default \
     libaudioutils \
+    libaudioroute \
+    libaudience_voicefx \
+    mixer_paths.xml \
     tinymix \
-    tinyplay
+    tinyplay \
+    tinycap \
+    tinypcminfo
 
 # Filesystem management tools
 PRODUCT_PACKAGES += \

@@ -22,5 +22,6 @@ ifeq ($(TARGET_DEVICE),chagalllte)
 # The remaining CM11 directories (audio, camera, cmhw, consumerir, power,
 # ril, sepolicy, rootdir) are kept for reference but not built.
 include $(LOCAL_PATH)/liblights/Android.mk
+include device/samsung/chagalllte/audio-ics/Android.mk
 
 endif
