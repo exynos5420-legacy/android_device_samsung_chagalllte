@@ -62,3 +62,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/hw/sensors.universal5420.so:system/lib/hw/sensors.universal5420.so \
     $(LOCAL_PATH)/configs/init.sensors.sh:system/etc/init.sensors.sh \
     $(LOCAL_PATH)/prebuilt/lib/libak09911c.so:system/lib/libak09911c.so
+
+# Storage: GBSDCARD as /mnt/sdcard via vold
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/vold.fstab:system/etc/vold.fstab

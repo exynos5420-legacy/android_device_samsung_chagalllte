@@ -98,7 +98,7 @@ loglevel 3
 on fs
 # chagalllte: ext4 on eMMC (by-name links from ueventd)
     mount ext4 /dev/block/platform/dw_mmc.0/by-name/SYSTEM /system wait ro
-    mount ext4 /dev/block/platform/dw_mmc.0/by-name/USERDATA /data wait nosuid nodev noatime noauto_da_alloc
+    mount ext4 /dev/block/platform/dw_mmc.0/by-name/GBDATA /data wait nosuid nodev noatime noauto_da_alloc
     mount ext4 /dev/block/platform/dw_mmc.0/by-name/CACHE /cache wait nosuid nodev noatime noauto_da_alloc
 
 on post-fs

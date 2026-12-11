@@ -1,0 +1,5 @@
+# Internal "sdcard": GBSDCARD, the kernel's virtual partition (p23) at the end
+# of USERDATA (userdata_split= on the kernel command line)
+dev_mount sdcard /mnt/sdcard 23 /devices/platform/dw_mmc.0/mmc_host/mmc0
+# microSD slot
+dev_mount extsd /mnt/emmc auto /devices/platform/dw_mmc.2/mmc_host/mmc2

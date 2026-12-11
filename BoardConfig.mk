@@ -19,7 +19,9 @@ TARGET_NO_RADIOIMAGE := true
 TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/prebuilt/zImage
 BOARD_KERNEL_BASE := 0x10000000
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_CMDLINE := console=ttySAC2,115200 androidboot.hardware=universal5420
+# userdata_split: kernel presents USERDATA also as GBDATA (p22, 4 GiB, /data)
+# and GBSDCARD (p23, the rest, vfat /mnt/sdcard); the GPT is untouched
+BOARD_KERNEL_CMDLINE := console=ttySAC2,115200 androidboot.hardware=universal5420 userdata_split=4096
 
 # Own init.rc: GB's mounts yaffs2/MTD
 TARGET_PROVIDES_INIT_RC := true
