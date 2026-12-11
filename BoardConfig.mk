@@ -59,3 +59,6 @@ WIFI_DRIVER_MODULE_ARG := "firmware_path=/system/etc/wifi/bcmdhd_sta.bin nvram_p
 # and has no SIOCSIWPRIV combo scan
 BOARD_WEXT_ANDROID_PRIV_CMD := true
 BOARD_WEXT_NO_COMBO_SCAN := true
+
+# libagl hands texture draws to copybit (FIMG2D) instead of pixelflinger
+TARGET_LIBAGL_USE_GRALLOC_COPYBITS := true

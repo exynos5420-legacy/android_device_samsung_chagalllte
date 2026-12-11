@@ -13,14 +13,15 @@ on fs
     chmod 0771 /efs
 
 on boot
-    # USB: GB's adbd uses /dev/android_adb; set up the android_usb gadget
+    # USB: GB has no MTP responder (an unanswered MTP interface makes hosts
+    # reset the device every few seconds), so mass_storage,adb
     # (the 3.4 kernel has no gadget auto-enable)
     write /sys/class/android_usb/android0/enable 0
     write /sys/class/android_usb/android0/idVendor 04e8
-    write /sys/class/android_usb/android0/idProduct 6860
+    write /sys/class/android_usb/android0/idProduct 685e
     write /sys/class/android_usb/android0/iManufacturer samsung
     write /sys/class/android_usb/android0/iProduct SM-T805
-    write /sys/class/android_usb/android0/functions mtp,adb
+    write /sys/class/android_usb/android0/functions mass_storage,adb
     write /sys/class/android_usb/android0/enable 1
     start adbd
 

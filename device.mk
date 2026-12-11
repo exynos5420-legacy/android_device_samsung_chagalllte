@@ -39,3 +39,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     brcm_patchram_plus
+
+# 2D blitter for SurfaceFlinger composition (libagl copybit path)
+PRODUCT_PACKAGES += \
+    copybit.exynos5
