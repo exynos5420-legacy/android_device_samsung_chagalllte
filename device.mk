@@ -151,3 +151,17 @@ PRODUCT_PACKAGES += \
     brcm_patchram_plus \
     hciconfig \
     hcitool
+
+# Camera (KK HAL1 blob) and the slsi libraries it links against
+PRODUCT_PACKAGES += \
+    libcsc \
+    libhwjpeg \
+    libion_exynos
+
+PRODUCT_COPY_FILES += \
+    $(foreach f,hw/camera.universal5420.so libexynoscamera.so libvdis.so \
+        libsecnativefeature.so libliveframework.so libarcsoft_nighthawk.so,\
+        vendor/samsung/chagalllte/proprietary/lib/$(f):system/lib/$(f)) \
+    frameworks/base/data/etc/android.hardware.camera.xml:system/etc/permissions/android.hardware.camera.xml \
+    frameworks/base/data/etc/android.hardware.camera.front.xml:system/etc/permissions/android.hardware.camera.front.xml \
+    frameworks/base/data/etc/android.hardware.camera.autofocus.xml:system/etc/permissions/android.hardware.camera.autofocus.xml

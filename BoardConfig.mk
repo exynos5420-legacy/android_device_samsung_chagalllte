@@ -68,7 +68,9 @@ BOARD_HAVE_BLUETOOTH := true
 BOARD_HAVE_BLUETOOTH_BCM := true
 
 # Camera: none in phase 1
-USE_CAMERA_STUB := true
+# Camera: KK Samsung HAL1 blob on the ported framework hooks
+USE_CAMERA_STUB := false
+COMMON_GLOBAL_CFLAGS += -DSAMSUNG_CAMERA_HARDWARE -DSAMSUNG_DVFS
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 8388608

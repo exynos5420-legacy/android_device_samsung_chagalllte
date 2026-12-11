@@ -44,6 +44,13 @@ on post-fs-data
     setprop vold.post_fs_data_done 1
 
 on boot
+# Camera
+    chown system radio /sys/class/camera/rear/rear_camfw
+    chown system radio /sys/class/camera/rear/rear_camtype
+    chown system radio /sys/class/camera/flash/rear_flash
+    chown system radio /sys/class/camera/front/front_camfw
+    chown system radio /sys/class/camera/front/front_camtype
+
 # Bluetooth (BlueZ): UART, rfkill and the bd_addr file for brcm_patchram_plus
     setprop ro.bt.bdaddr_path "/efs/bluetooth/bt_addr"
     chown bluetooth bluetooth /dev/ttySAC0
