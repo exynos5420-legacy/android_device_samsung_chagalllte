@@ -52,10 +52,10 @@ BOARD_KERNEL_CMDLINE := console=ttySAC2,115200 androidboot.hardware=universal542
 # Ramdisk
 TARGET_PROVIDES_INIT_RC := false
 
-# Graphics: software GLES (libagl) until ICS boots. CHAGALLLTE_USE_MALI=true
-# (environment or here) lists the KitKat Mali blob in egl.cfg; it relies on
-# BOARD_USES_ANW_FENCE_COMPAT below.
-CHAGALLLTE_USE_MALI ?= false
+# Graphics: the KitKat Mali blob (patched to libuk for KitKat Region, see
+# mali/; relies on BOARD_USES_ANW_FENCE_COMPAT below). CHAGALLLTE_USE_MALI=false
+# for software GLES (libagl).
+CHAGALLLTE_USE_MALI ?= true
 USE_OPENGL_RENDERER := false
 ifeq ($(CHAGALLLTE_USE_MALI),true)
 BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl-mali.cfg

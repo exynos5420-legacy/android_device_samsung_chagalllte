@@ -48,8 +48,12 @@ PRODUCT_COPY_FILES += \
 # egl.cfg comes from BOARD_EGL_CFG (CHAGALLLTE_USE_MALI in BoardConfig);
 # the Mali blob is installed either way and only used when listed there.
 PRODUCT_COPY_FILES += \
-    $(VENDOR_PATH)/vendor/lib/egl/libGLES_mali.so:system/vendor/lib/egl/libGLES_mali.so \
     $(VENDOR_PATH)/vendor/lib/libmalicore.bc:system/vendor/lib/libmalicore.bc
+
+# Mali blob with libui.so -> libuk.so (KitKat android::Region), see mali/
+PRODUCT_PACKAGES += \
+    libGLES_mali \
+    libuk
 
 PRODUCT_PACKAGES += \
     libion \
@@ -127,17 +131,16 @@ PRODUCT_COPY_FILES += \
 # Display / dalvik
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=320 \
-    debug.sf.hw=0 \
     hwui.render_dirty_regions=false \
     keyguard.no_require_sim=true
 
 # GLES version: 1.0 for software GLES (libagl), 2.0 with the Mali blob
 # (ICS knows nothing past 2.0). CHAGALLLTE_USE_MALI: see BoardConfig.mk.
-CHAGALLLTE_USE_MALI ?= false
+CHAGALLLTE_USE_MALI ?= true
 ifeq ($(CHAGALLLTE_USE_MALI),true)
-PRODUCT_PROPERTY_OVERRIDES += ro.opengles.version=131072
+PRODUCT_PROPERTY_OVERRIDES += ro.opengles.version=131072 debug.sf.hw=1
 else
-PRODUCT_PROPERTY_OVERRIDES += ro.opengles.version=65536
+PRODUCT_PROPERTY_OVERRIDES += ro.opengles.version=65536 debug.sf.hw=0
 endif
 
 # Native landscape only: rotated layers can't go to the FIMD windows and

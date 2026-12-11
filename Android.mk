@@ -23,5 +23,6 @@ ifeq ($(TARGET_DEVICE),chagalllte)
 # ril, sepolicy, rootdir) are kept for reference but not built.
 include $(LOCAL_PATH)/liblights/Android.mk
 include device/samsung/chagalllte/audio-ics/Android.mk
+include device/samsung/chagalllte/mali/Android.mk
 
 endif
