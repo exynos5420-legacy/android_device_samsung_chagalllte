@@ -128,3 +128,6 @@ BOARD_USES_ANW_FENCE_COMPAT := true
 
 # AOSP charger: the kernel also registers sec-fuelgauge as a Battery supply
 BOARD_BATTERY_DEVICE_NAME := battery
+
+# KitKat camera HAL refuses startPreview without a preview window
+BOARD_CAMERA_DEFER_PREVIEW := true
