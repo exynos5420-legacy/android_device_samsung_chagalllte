@@ -50,6 +50,13 @@ PRODUCT_PACKAGES += \
     gralloc.exynos5 \
     hwcomposer.exynos5
 
+# gscaler path of the hwcomposer (insignal slsi userspace)
+PRODUCT_PACKAGES += \
+    libexynosgscaler \
+    libexynosv4l2 \
+    libexynosutils \
+    libMcClient
+
 # Lights
 PRODUCT_PACKAGES += \
     lights.universal5420
