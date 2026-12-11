@@ -125,3 +125,6 @@ BOARD_GPS_HEADER_PATH := device/samsung/chagalllte/include
 
 # KitKat Mali GLES blob: KitKat fence entry points on ICS ANativeWindow
 BOARD_USES_ANW_FENCE_COMPAT := true
+
+# AOSP charger: the kernel also registers sec-fuelgauge as a Battery supply
+BOARD_BATTERY_DEVICE_NAME := battery

@@ -219,11 +219,12 @@ service gpsd /system/bin/gpsd -c /system/etc/gps.xml
     group system inet net_raw
     ioprio be 0
 
-# LPM (off-mode charging): ICS init skips the fs triggers in charger mode
+# Off-mode charging: ICS init skips the fs triggers in charger mode
 on charger
     mount ext4 /dev/block/mmcblk0p18 /system wait ro
     class_start sec-charger
 
-service sec-playlpm /system/bin/lpm
+# AOSP charger (system/core/charger): Samsung's KitKat lpm needs libraries
+# ICS can't satisfy
+service charger /charger
     class sec-charger
-    critical

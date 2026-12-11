@@ -214,9 +214,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/base/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml
 
-# lpm (off-mode charging) needs libsuspend (from JB system/core)
+# Off-mode charging: the AOSP charger and its images (init.universal5420.rc)
 PRODUCT_PACKAGES += \
-    libsuspend
+    charger \
+    charger_res_images
 
 # Exynos OMX codec blobs (lib/omx) link against the resource manager
 PRODUCT_PACKAGES += \
@@ -229,13 +230,8 @@ PRODUCT_COPY_FILES += \
     $(VENDOR_PATH)/lib/hw/gps.default.so:system/lib/hw/gps.default.so \
     $(VENDOR_PATH)/etc/gps.conf:system/etc/gps.conf \
     $(VENDOR_PATH)/etc/gps.xml:system/etc/gps.xml \
-    $(VENDOR_PATH)/bin/lpm:system/bin/lpm \
     $(VENDOR_PATH)/usr/idc/Synaptics_HID_TouchPad.idc:system/usr/idc/Synaptics_HID_TouchPad.idc \
     $(VENDOR_PATH)/usr/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl
-
-# lpm charging animation/images
-PRODUCT_COPY_FILES += \
-    $(foreach f,$(notdir $(wildcard $(VENDOR_PATH)/media/*)),$(VENDOR_PATH)/media/$(f):system/media/$(f))
 
 # Exynos MFC OMX codec blobs: not copied yet. Their install paths are the
 # hardware/samsung_slsi/openmax source modules', which a copy would pull into
