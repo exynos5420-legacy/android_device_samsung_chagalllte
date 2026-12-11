@@ -40,12 +40,15 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/vold.fstab:system/etc/vold.fstab
 
-# Graphics (software: libagl + gralloc.default on fb0)
+# Graphics: libagl (software GLES) rendering into ion buffers from the
+# exynos5420 gralloc, posted by the ICS port of the exynos5 hwcomposer
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/egl.cfg:system/lib/egl/egl.cfg
 
 PRODUCT_PACKAGES += \
-    gralloc.default
+    libion \
+    gralloc.exynos5 \
+    hwcomposer.exynos5
 
 # Lights
 PRODUCT_PACKAGES += \
