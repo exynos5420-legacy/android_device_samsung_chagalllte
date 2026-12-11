@@ -43,3 +43,8 @@ PRODUCT_PACKAGES += \
 # 2D blitter for SurfaceFlinger composition (libagl copybit path)
 PRODUCT_PACKAGES += \
     copybit.exynos5
+
+# Keys: home button (KEY_HOMEPAGE) and touch keys (recents -> MENU)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \
+    $(LOCAL_PATH)/keylayout/sec_touchkey.kl:system/usr/keylayout/sec_touchkey.kl
