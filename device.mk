@@ -10,6 +10,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=320 \
+    dalvik.vm.heapsize=64m \
     wifi.interface=wlan0 \
     ro.secure=0 \
     persist.service.adb.enable=1
