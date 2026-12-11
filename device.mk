@@ -13,206 +13,110 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+# CM9 (ICS) product configuration for chagalllte (SM-T805).
 
 LOCAL_PATH := device/samsung/chagalllte
+VENDOR_PATH := vendor/samsung/chagalllte/proprietary
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
 PRODUCT_CHARACTERISTICS := tablet
-DEVICE_PACKAGE_OVERLAYS += device/samsung/chagalllte/overlay
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-ics
 
-# Device uses high-density artwork where available
-PRODUCT_AAPT_CONFIG := xlarge hdpi xhdpi xxhdpi
-PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+PRODUCT_AAPT_CONFIG := xlarge mdpi hdpi xhdpi
+PRODUCT_AAPT_PREF_CONFIG := xhdpi
 
-# Audio
-PRODUCT_PACKAGES += \
-    audio.primary.universal5420 \
-    audio.a2dp.default \
-    audio.usb.default \
-    audio.r_submix.default \
-    mixer_paths.xml \
-    tinymix
-
+# Kernel
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio_effects.conf:system/etc/audio_effects.conf \
-    $(LOCAL_PATH)/configs/audio_policy.conf:system/etc/audio_policy.conf
+    $(LOCAL_PATH)/prebuilt/zImage:kernel
 
-# Boot animation
-TARGET_SCREEN_HEIGHT := 2560
-TARGET_SCREEN_WIDTH := 1600
-
-# Camera
-PRODUCT_PACKAGES += \
-    camera.universal5420 \
-    libhwjpeg
-
-# Filesystem management tools
-PRODUCT_PACKAGES += \
-    make_ext4fs \
-    make_f2fs \
-    e2fsck \
-    setup_fs
-
-# GPS
-PRODUCT_PACKAGES += \
-    gps.universal5420
-
-# HW composer
-PRODUCT_PACKAGES += \
-    libion \
-    hwcomposer.exynos5 \
-    gralloc.exynos5 \
-    memtrack.exynos5
-
-# IR
-PRODUCT_PACKAGES += \
-    consumerir.universal5420
-
-# Keylayouts
+# Ramdisk
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/sec_touchkey.kl:system/usr/keylayout/sec_touchkey.kl
+    $(LOCAL_PATH)/rootdir-ics/init.universal5420.rc:root/init.universal5420.rc \
+    $(LOCAL_PATH)/rootdir-ics/init.universal5420.usb.rc:root/init.universal5420.usb.rc \
+    $(LOCAL_PATH)/rootdir-ics/ueventd.universal5420.rc:root/ueventd.universal5420.rc
 
-PRODUCT_PROPERTY_OVERRIDES := \
-    keyguard.no_require_sim=true \
-    ro.com.android.dataroaming=true
+# Storage
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/vold.fstab:system/etc/vold.fstab
 
-# Keystore
+# Graphics (software: libagl + gralloc.default on fb0)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/egl.cfg:system/lib/egl/egl.cfg
+
 PRODUCT_PACKAGES += \
-    keystore.exynos5
+    gralloc.default
 
 # Lights
 PRODUCT_PACKAGES += \
     lights.universal5420
 
-# Media profile
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/media_codecs.xml:system/etc/media_codecs.xml \
-    $(LOCAL_PATH)/configs/media_profiles.xml:system/etc/media_profiles.xml
+# Audio (stub until an ICS tinyalsa HAL is ported)
+PRODUCT_PACKAGES += \
+    audio.primary.default \
+    audio_policy.default \
+    audio.a2dp.default \
+    libaudioutils \
+    tinymix \
+    tinyplay
 
-# simple kernel module load script
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/01moduleload:system/etc/init.d/01moduleload
-
-# simple script for system tuning
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/10systemtuning:system/etc/init.d/10systemtuning
+# Filesystem management tools
+PRODUCT_PACKAGES += \
+    make_ext4fs \
+    setup_fs
 
 # Misc
 PRODUCT_PACKAGES += \
-    com.android.future.usb.accessory \
-    Dialer \
-    SamsungServiceMode
+    com.android.future.usb.accessory
 
-# MobiCore setup
-PRODUCT_PACKAGES += \
-    libMcClient \
-    libMcRegistry \
-    libPaApi \
-    libgdmcprov \
-    mcDriverDaemon
-
-# Network tools
-
-PRODUCT_PACKAGES += \
-    libpcap \
-    tcpdump
-
-# OMX
-PRODUCT_PACKAGES += \
-    libcsc \
-    libExynosOMX_Core \
-    libOMX.Exynos.MP3.Decoder \
-    libstagefrighthw
-
-# Permissions
+# Keylayouts
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/tablet_core_hardware.xml:system/etc/permissions/tablet_core_hardware.xml \
-    frameworks/native/data/etc/android.hardware.consumerir.xml:system/etc/permissions/android.hardware.consumerir.xml \
-    frameworks/native/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml \
-    frameworks/native/data/etc/android.hardware.wifi.xml:system/etc/permissions/android.hardware.wifi.xml \
-    frameworks/native/data/etc/android.hardware.wifi.direct.xml:system/etc/permissions/android.hardware.wifi.direct.xml \
-    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:system/etc/permissions/android.hardware.sensor.accelerometer.xml \
-    frameworks/native/data/etc/android.hardware.sensor.compass.xml:system/etc/permissions/android.hardware.sensor.compass.xml \
-    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml \
-    frameworks/native/data/etc/android.hardware.sensor.light.xml:system/etc/permissions/android.hardware.sensor.light.xml \
-    frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:system/etc/permissions/android.hardware.sensor.gyroscope.xml \
-    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.distinct.xml:system/etc/permissions/android.hardware.touchscreen.multitouch.distinct.xml \
-    frameworks/native/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml \
-    frameworks/native/data/etc/android.hardware.usb.host.xml:system/etc/permissions/android.hardware.usb.host.xml \
-    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:system/etc/permissions/android.hardware.camera.flash-autofocus.xml \
-    frameworks/native/data/etc/android.hardware.camera.front.xml:system/etc/permissions/android.hardware.camera.front.xml \
-    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:system/etc/permissions/android.hardware.bluetooth_le.xml \
-    frameworks/native/data/etc/android.hardware.bluetooth.xml:system/etc/permissions/android.hardware.bluetooth.xml \
-    frameworks/native/data/etc/android.software.sip.voip.xml:system/etc/permissions/android.software.sip.voip.xml \
-    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml \
-    frameworks/native/data/etc/handheld_core_hardware.xml:system/etc/permissions/handheld_core_hardware.xml
-
-# Power
-PRODUCT_PACKAGES += \
-    power.universal5420
-
-# Ramdisk
-TARGET_PROVIDES_INIT_RC := true
-
-PRODUCT_PACKAGES += \
-    fstab.universal5420 \
-    init.samsung.rc \
-    init.universal5420.rc \
-    init.universal5420.usb.rc \
-    init.universal5420.wifi.rc \
-    init.baseband.rc \
-    ueventd.universal5420.rc
-
-# Radio (needed for audio controls even on wifi-only)
-PRODUCT_PACKAGES += \
-    libsecril-client \
-    libsecril-client-sap \
-    libril \
-    librilutils \
-    rild 
-
-# Recovery
-PRODUCT_PACKAGES += \
-    init.recovery.universal5420.rc
-
-# TWRP
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/recovery/twrp.fstab:recovery/root/etc/twrp.fstab
-
-PRODUCT_PACKAGES += \
-    charger_res_images \
-    charger
-
-
-# Sensors
-PRODUCT_PACKAGES += \
-    sensors.universal5420
-
-# Torch
-PRODUCT_PACKAGES += \
-    Torch
+    $(LOCAL_PATH)/configs/sec_touchkey.kl:system/usr/keylayout/sec_touchkey.kl
 
 # Wifi
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/wpa_supplicant.conf:system/etc/wifi/wpa_supplicant.conf \
-    $(LOCAL_PATH)/configs/wpa_supplicant_overlay.conf:system/etc/wifi/wpa_supplicant_overlay.conf \
-    $(LOCAL_PATH)/configs/p2p_supplicant_overlay.conf:system/etc/wifi/p2p_supplicant_overlay.conf
+    $(LOCAL_PATH)/configs/wpa_supplicant-ics.conf:system/etc/wifi/wpa_supplicant.conf
 
-PRODUCT_PACKAGES += \
-    libnetcmdiface \
-    macloader
-    
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(notdir $(wildcard $(VENDOR_PATH)/etc/wifi/*)),\
+        $(VENDOR_PATH)/etc/wifi/$(f):system/etc/wifi/$(f))
+
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.carrier=unknown \
-    ro.ril.telephony.mqanelements=6
+    wifi.interface=wlan0 \
+    wifi.supplicant_scan_interval=15
 
-# CPU producer to CPU consumer not supported 
+# Firmware (MFC, audio DSP, Bluetooth patch) - data only, no KK libraries
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(notdir $(wildcard $(VENDOR_PATH)/vendor/firmware/*)),\
+        $(VENDOR_PATH)/vendor/firmware/$(f):system/vendor/firmware/$(f))
+
+# Permissions (ICS keeps these in frameworks/base)
+PRODUCT_COPY_FILES += \
+    frameworks/base/data/etc/tablet_core_hardware.xml:system/etc/permissions/tablet_core_hardware.xml \
+    frameworks/base/data/etc/android.hardware.wifi.xml:system/etc/permissions/android.hardware.wifi.xml \
+    frameworks/base/data/etc/android.hardware.wifi.direct.xml:system/etc/permissions/android.hardware.wifi.direct.xml \
+    frameworks/base/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:system/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
+    frameworks/base/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml \
+    frameworks/base/data/etc/android.hardware.usb.host.xml:system/etc/permissions/android.hardware.usb.host.xml
+
+# Display / dalvik
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.bq.gpu_to_cpu_unsupported=1
+    ro.sf.lcd_density=320 \
+    ro.opengles.version=65536 \
+    debug.sf.hw=0 \
+    hwui.render_dirty_regions=false \
+    keyguard.no_require_sim=true \
+    ro.carrier=wifi-only
 
-# call dalvik heap config
-$(call inherit-product-if-exists, frameworks/native/build/phone-xxhdpi-2048-dalvik-heap.mk)
+# Phase 1 has no radio: boot as wifi-only
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.radio.noril=yes
 
-# call the proprietary setup
-$(call inherit-product-if-exists, vendor/samsung/chagalllte/chagalllte-vendor.mk)
+# USB: adb on by default for bring-up
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    persist.sys.usb.config=mtp,adb \
+    ro.secure=0 \
+    ro.adb.secure=0 \
+    ro.debuggable=1
+
+$(call inherit-product, frameworks/base/build/tablet-dalvik-heap.mk)

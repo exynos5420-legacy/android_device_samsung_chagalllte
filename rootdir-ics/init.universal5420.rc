@@ -1,0 +1,112 @@
+# CM9 (ICS) init for chagalllte / universal5420
+# ICS init has no fs_mgr / mount_all: partitions are mounted explicitly.
+
+import init.universal5420.usb.rc
+
+on early-init
+    write /sys/block/mmcblk0/queue/scheduler noop
+    write /sys/block/mmcblk0/queue/read_ahead_kb 512
+
+on init
+    # Internal storage is /data/media, served by the sdcard FUSE daemon
+    mkdir /mnt/sdcard 0000 system system
+    symlink /mnt/sdcard /sdcard
+    export EXTERNAL_STORAGE /mnt/sdcard
+
+    # External microSD card, mounted by vold
+    mkdir /mnt/extSdCard 0000 system system
+    symlink /mnt/extSdCard /extSdCard
+    export SECONDARY_STORAGE /mnt/extSdCard
+
+    mkdir /efs 0771 radio system
+
+on fs
+    mount ext4 /dev/block/platform/dw_mmc.0/by-name/SYSTEM /system wait ro
+    mount ext4 /dev/block/platform/dw_mmc.0/by-name/USERDATA /data wait nosuid nodev noatime noauto_da_alloc,discard,journal_async_commit
+    mount ext4 /dev/block/platform/dw_mmc.0/by-name/CACHE /cache wait nosuid nodev noatime noauto_da_alloc,discard,journal_async_commit
+    mount ext4 /dev/block/platform/dw_mmc.0/by-name/EFS /efs wait nosuid nodev noatime noauto_da_alloc,discard,journal_async_commit
+    chown radio system /efs
+    chmod 0771 /efs
+
+on post-fs-data
+    mkdir /data/media 0775 media_rw media_rw
+    chown media_rw media_rw /data/media
+
+    # Wifi
+    mkdir /data/misc/wifi 0770 wifi wifi
+    mkdir /data/misc/wifi/sockets 0770 wifi wifi
+    mkdir /data/misc/dhcp 0770 dhcp dhcp
+    chown dhcp dhcp /data/misc/dhcp
+    mkdir /efs/wifi 0775 radio system
+    chown system system /efs/wifi/.mac.info
+    chmod 0664 /efs/wifi/.mac.info
+
+    setprop vold.post_fs_data_done 1
+
+on boot
+    mount debugfs /sys/kernel/debug /sys/kernel/debug
+
+    # Reduce reserved lowmem from ~48MB to ~12MB
+    write /proc/sys/vm/lowmem_reserve_ratio "128 128"
+
+    # Framebuffer / backlight
+    chmod 0660 /dev/graphics/fb0
+    chown system graphics /dev/graphics/fb0
+    chown system system /sys/class/backlight/panel/brightness
+
+    # Touchkey LEDs
+    chown system system /sys/class/sec/sec_touchkey/brightness
+
+    # Wake on power / home
+    chown radio system /sys/class/sec/sec_key/wakeup_keys
+    write /sys/class/sec/sec_key/wakeup_keys 116,172
+
+    # CPU governor
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
+
+    setprop wifi.interface wlan0
+
+# Internal storage on /data/media (ICS sdcard daemon: <path> <uid> <gid>)
+service sdcard /system/bin/sdcard /data/media 1023 1023
+    class late_start
+
+# Wifi
+service wpa_supplicant /system/bin/wpa_supplicant -Dnl80211 -iwlan0 \
+    -c/data/misc/wifi/wpa_supplicant.conf -e/data/misc/wifi/entropy.bin
+    class main
+    socket wpa_wlan0 dgram 660 wifi wifi
+    disabled
+    oneshot
+
+service p2p_supplicant /system/bin/wpa_supplicant -Dnl80211 -iwlan0 \
+    -c/data/misc/wifi/wpa_supplicant.conf -e/data/misc/wifi/entropy.bin
+    class main
+    socket wpa_wlan0 dgram 660 wifi wifi
+    disabled
+    oneshot
+
+service dhcpcd_wlan0 /system/bin/dhcpcd -ABKL
+    class main
+    disabled
+    oneshot
+
+service dhcpcd_p2p /system/bin/dhcpcd -aABKL
+    class main
+    disabled
+    oneshot
+
+service iprenew_wlan0 /system/bin/dhcpcd -n
+    class main
+    disabled
+    oneshot
+
+service iprenew_p2p /system/bin/dhcpcd -n
+    class main
+    disabled
+    oneshot
+
+service hostapd_bin /system/bin/hostapd -dddd /data/misc/wifi/hostapd.conf
+    class main
+    socket wpa_wlan0 dgram 660 wifi wifi
+    disabled
+    oneshot

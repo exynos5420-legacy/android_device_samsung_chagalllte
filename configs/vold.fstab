@@ -1,0 +1,10 @@
+## Vold 2.0 fstab for chagalllte (CM9)
+## Internal storage is /data/media (emulated, sdcard FUSE daemon), not managed by vold.
+#
+## Format: dev_mount <label> <mount_point> <part> <sysfs_path1...>
+
+# external microSD
+dev_mount sdcard1 /mnt/extSdCard auto /devices/platform/dw_mmc.2/mmc_host/mmc2
+
+# USB OTG storage
+dev_mount usbdisk /mnt/usbdisk auto /devices/platform/exynos-dwc3.0/exynos-xhci.0/

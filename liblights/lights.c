@@ -46,7 +46,7 @@ static int write_int(char const *path, int value)
 
     already_warned = 0;
 
-//    ALOGE("write_int: path %s, value %d", path, value);
+//    LOGE("write_int: path %s, value %d", path, value);
     fd = open(path, O_RDWR);
 
     if (fd >= 0) {
@@ -57,7 +57,7 @@ static int write_int(char const *path, int value)
         return amt == -1 ? -errno : 0;
     } else {
         if (already_warned == 0) {
-            ALOGE("write_int failed to open %s\n", path);
+            LOGE("write_int failed to open %s\n", path);
             already_warned = 1;
         }
         return -errno;
@@ -107,7 +107,7 @@ set_light_buttons(struct light_device_t* dev,
 
 static int close_lights(struct light_device_t *dev)
 {
-//    ALOGE("close_light is called");
+//    LOGE("close_light is called");
     if (dev)
         free(dev);
 

@@ -18,6 +18,9 @@ LOCAL_PATH := $(call my-dir)
 
 ifeq ($(TARGET_DEVICE),chagalllte)
 
-include $(call all-makefiles-under,$(LOCAL_PATH))
+# CM9: only the modules that have been ported to the ICS APIs.
+# The remaining CM11 directories (audio, camera, cmhw, consumerir, power,
+# ril, sepolicy, rootdir) are kept for reference but not built.
+include $(LOCAL_PATH)/liblights/Android.mk
 
 endif
