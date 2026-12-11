@@ -219,8 +219,15 @@ PRODUCT_PACKAGES += \
     charger \
     charger_res_images
 
-# Exynos OMX codec blobs (lib/omx) link against the resource manager
+# Exynos MFC OMX, built from hardware/samsung_slsi/openmax (VP8 is left to
+# ICS's software decoder), and the stagefright plugin that loads it
 PRODUCT_PACKAGES += \
+    libstagefrighthw \
+    libExynosOMX_Core \
+    libOMX.Exynos.AVC.Decoder \
+    libOMX.Exynos.MPEG4.Decoder \
+    libOMX.Exynos.AVC.Encoder \
+    libOMX.Exynos.MPEG4.Encoder \
     libExynosOMX_Resourcemanager
 
 # KitKat blobs not covered above (curated from chagalllte-vendor-blobs.mk:
@@ -233,6 +240,3 @@ PRODUCT_COPY_FILES += \
     $(VENDOR_PATH)/usr/idc/Synaptics_HID_TouchPad.idc:system/usr/idc/Synaptics_HID_TouchPad.idc \
     $(VENDOR_PATH)/usr/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl
 
-# Exynos MFC OMX codec blobs: not copied yet. Their install paths are the
-# hardware/samsung_slsi/openmax source modules', which a copy would pull into
-# the build (not ICS ready); add with the stagefright registration.

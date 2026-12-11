@@ -133,3 +133,6 @@ BOARD_BATTERY_DEVICE_NAME := battery
 
 # KitKat camera HAL refuses startPreview without a preview window
 BOARD_CAMERA_DEFER_PREVIEW := true
+
+# Exynos OMX (hardware/samsung_slsi/openmax): gralloc handles carry ION fds
+BOARD_USE_DMA_BUF := true
