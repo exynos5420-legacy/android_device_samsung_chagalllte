@@ -66,3 +66,6 @@ TARGET_LIBAGL_USE_GRALLOC_COPYBITS := true
 # SurfaceFlinger draws the dim layer with a texture, which libagl can
 # then hand to copybit (plane alpha) instead of blending it in software
 BOARD_AVOID_DRAW_TEXTURE_EXTENSION := true
+
+# KitKat blobs (e.g. libak09911c) take __android_log_* from libcutils
+BOARD_NEEDS_CUTILS_LOG := true

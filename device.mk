@@ -56,3 +56,9 @@ PRODUCT_PACKAGES += \
     libaudiopolicy \
     mixer_paths.xml \
     tinymix
+
+# Sensors: KitKat sensors HAL blob (BMI055, AK09911C, CM3323)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/hw/sensors.universal5420.so:system/lib/hw/sensors.universal5420.so \
+    $(LOCAL_PATH)/configs/init.sensors.sh:system/etc/init.sensors.sh \
+    $(LOCAL_PATH)/prebuilt/lib/libak09911c.so:system/lib/libak09911c.so
