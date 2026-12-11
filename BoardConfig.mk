@@ -114,3 +114,4 @@ WIFI_DRIVER_FW_PATH_P2P          := "/system/etc/wifi/bcmdhd_sta.bin"
 BOARD_PROVIDES_LIBRIL := true
 BOARD_MODEM_TYPE := xmm7260
 BOARD_RIL_HEADER_PATH := device/samsung/chagalllte/include
+BOARD_GPS_HEADER_PATH := device/samsung/chagalllte/include

@@ -45,6 +45,20 @@ on post-fs-data
     setprop vold.post_fs_data_done 1
 
 on boot
+# GPS (KitKat gpsd + gps.default blobs)
+    chown root system /dev/ttySAC1
+    chmod 0660 /dev/ttySAC1
+    chown root system /sys/class/sec/gps/GPS_PWR_EN/value
+    chmod 0664 /sys/class/sec/gps/GPS_PWR_EN/value
+    mkdir /data/system 0771 system system
+    chown system system /data/system
+    mkdir /data/system/gps 0771 system system
+    chown system system /data/system/gps
+    rm /data/gps_started
+    rm /data/glonass_started
+    rm /data/smd_started
+    rm /data/sv_cno.info
+
 # Camera
     chown system radio /sys/class/camera/rear/rear_camfw
     chown system radio /sys/class/camera/rear/rear_camtype
@@ -196,3 +210,19 @@ service hciattach /system/bin/brcm_patchram_plus --enable_hci --enable_lpm \
     group bluetooth net_bt_admin
     disabled
     oneshot
+
+# GPS
+service gpsd /system/bin/gpsd -c /system/etc/gps.xml
+    class main
+    user gps
+    group system inet net_raw
+    ioprio be 0
+
+# LPM (off-mode charging): ICS init skips the fs triggers in charger mode
+on charger
+    mount ext4 /dev/block/mmcblk0p18 /system wait ro
+    class_start sec-charger
+
+service sec-playlpm /system/bin/lpm
+    class sec-charger
+    critical

@@ -180,3 +180,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libcrypto3 \
     libssl3
+
+# GPS: KitKat gpsd/HAL blobs; the GPS JNI uses the device gps.h
+# (BOARD_GPS_HEADER_PATH) for Samsung's GpsSvInfo layout
+# (gpsd, gps.default, gps.xml/gps.conf come from the vendor blob list)
+PRODUCT_COPY_FILES += \
+    frameworks/base/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml
+
+# lpm (off-mode charging) needs libsuspend (from JB system/core)
+PRODUCT_PACKAGES += \
+    libsuspend
