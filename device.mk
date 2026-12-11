@@ -174,3 +174,9 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/chagalllte/proprietary/sbin/cbd:root/sbin/cbd \
     $(LOCAL_PATH)/rootdir-ics/init.baseband.rc:root/init.baseband.rc \
     frameworks/base/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml
+
+# OpenSSL 3.5 (TLS 1.3) for the Java SSL stack; the system OpenSSL 1.0.1
+# stays for everything else and the blobs
+PRODUCT_PACKAGES += \
+    libcrypto3 \
+    libssl3
