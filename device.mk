@@ -34,7 +34,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir-ics/init.universal5420.rc:root/init.universal5420.rc \
     $(LOCAL_PATH)/rootdir-ics/init.universal5420.usb.rc:root/init.universal5420.usb.rc \
-    $(LOCAL_PATH)/rootdir-ics/ueventd.universal5420.rc:root/ueventd.universal5420.rc
+    $(LOCAL_PATH)/rootdir-ics/ueventd.universal5420.rc:root/ueventd.universal5420.rc \
+    $(LOCAL_PATH)/rootdir-ics/init.sensors.sh:system/etc/init.sensors.sh
 
 # Storage
 PRODUCT_COPY_FILES += \
@@ -135,3 +136,8 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.debuggable=1
 
 $(call inherit-product, frameworks/base/build/tablet-dalvik-heap.mk)
+
+# Sensors: KK HAL blob (needs only the FORTIFY entry points added to bionic)
+PRODUCT_COPY_FILES += \
+    vendor/samsung/chagalllte/proprietary/lib/hw/sensors.universal5420.so:system/lib/hw/sensors.universal5420.so \
+    vendor/samsung/chagalllte/proprietary/lib/libak09911c.so:system/lib/libak09911c.so
