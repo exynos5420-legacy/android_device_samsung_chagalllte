@@ -138,6 +138,10 @@ else
 PRODUCT_PROPERTY_OVERRIDES += ro.opengles.version=65536
 endif
 
+# Native landscape only: rotated layers can't go to the FIMD windows and
+# software GLES can't rotate 2560x1600 fast enough
+PRODUCT_PROPERTY_OVERRIDES += ro.wm.fixed_rotation=0
+
 # USB: adb on by default for bring-up (post_process_props appends ",adb"
 # because ro.debuggable=1; insecure adbd via ro.secure=0)
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
