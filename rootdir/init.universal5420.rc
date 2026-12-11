@@ -24,6 +24,16 @@ on boot
     write /sys/class/android_usb/android0/enable 1
     start adbd
 
+    # Bluetooth (BlueZ): UART, rfkill and the bd_addr for brcm_patchram_plus
+    chown bluetooth bluetooth /dev/ttySAC0
+    chmod 0660 /dev/ttySAC0
+    chmod 0660 /sys/class/rfkill/rfkill0/state
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
+    copy /efs/bluetooth/bt_addr /data/misc/bluetoothd/bt_addr
+    chown bluetooth bluetooth /data/misc/bluetoothd/bt_addr
+    chmod 0640 /data/misc/bluetoothd/bt_addr
+
     # Backlight / power
     chown system system /sys/class/backlight/panel/brightness
     chmod 0664 /sys/class/backlight/panel/brightness
@@ -50,5 +60,13 @@ service dhcpcd_wlan0 /system/bin/dhcpcd -ABKL
     oneshot
 
 service iprenew_wlan0 /system/bin/dhcpcd -n
+    disabled
+    oneshot
+
+# BCM4354: patchram + H4 line discipline; bluedroid powers the chip via
+# rfkill and starts this
+service hciattach /system/bin/sh /system/bin/bt_hciattach.sh
+    user bluetooth
+    group bluetooth net_bt_admin
     disabled
     oneshot
