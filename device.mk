@@ -125,10 +125,18 @@ PRODUCT_COPY_FILES += \
 # Display / dalvik
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=320 \
-    ro.opengles.version=65536 \
     debug.sf.hw=0 \
     hwui.render_dirty_regions=false \
     keyguard.no_require_sim=true
+
+# GLES version: 1.0 for software GLES (libagl), 2.0 with the Mali blob
+# (ICS knows nothing past 2.0). CHAGALLLTE_USE_MALI: see BoardConfig.mk.
+CHAGALLLTE_USE_MALI ?= false
+ifeq ($(CHAGALLLTE_USE_MALI),true)
+PRODUCT_PROPERTY_OVERRIDES += ro.opengles.version=131072
+else
+PRODUCT_PROPERTY_OVERRIDES += ro.opengles.version=65536
+endif
 
 # USB: adb on by default for bring-up (post_process_props appends ",adb"
 # because ro.debuggable=1; insecure adbd via ro.secure=0)
