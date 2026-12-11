@@ -45,3 +45,16 @@ BOARD_HAS_LARGE_FILESYSTEM := true
 BOARD_USES_MMCUTILS := true
 BOARD_VOLD_EMMC_SHARES_DEV_MAJOR := true
 BOARD_VOLD_MAX_PARTITIONS := 32
+
+# WiFi: BCM4354 via bcmdhd built as a module (dhd.ko) for GB's wifi HAL;
+# wpa_supplicant 0.6 over cfg80211's wireless-extensions compat
+WPA_SUPPLICANT_VERSION := VER_0_6_X
+BOARD_WPA_SUPPLICANT_DRIVER := WEXT
+BOARD_WLAN_DEVICE := bcmdhd
+WIFI_DRIVER_MODULE_PATH := "/system/lib/modules/dhd.ko"
+WIFI_DRIVER_MODULE_NAME := "dhd"
+WIFI_DRIVER_MODULE_ARG := "firmware_path=/system/etc/wifi/bcmdhd_sta.bin nvram_path=/system/etc/wifi/nvram_net.txt"
+# bcmdhd (cfg80211) answers Android DRIVER commands only on SIOCDEVPRIVATE+1
+# and has no SIOCSIWPRIV combo scan
+BOARD_WEXT_ANDROID_PRIV_CMD := true
+BOARD_WEXT_NO_COMBO_SCAN := true

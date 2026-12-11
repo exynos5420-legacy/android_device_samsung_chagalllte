@@ -6,12 +6,20 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/init.rc:root/init.rc \
     $(LOCAL_PATH)/rootdir/init.universal5420.rc:root/init.universal5420.rc \
     $(LOCAL_PATH)/rootdir/ueventd.universal5420.rc:root/ueventd.universal5420.rc \
-    $(LOCAL_PATH)/prebuilt/zImage:kernel
+    $(LOCAL_PATH)/prebuilt/zImage:kernel \
+    $(LOCAL_PATH)/prebuilt/modules/dhd.ko:system/lib/modules/dhd.ko \
+    $(LOCAL_PATH)/configs/wpa_supplicant.conf:system/etc/wifi/wpa_supplicant.conf \
+    frameworks/base/data/etc/android.hardware.wifi.xml:system/etc/permissions/android.hardware.wifi.xml
+
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/prebuilt/wifi/*)),\
+        $(LOCAL_PATH)/prebuilt/wifi/$(f):system/etc/wifi/$(f))
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=320 \
     dalvik.vm.heapsize=64m \
     wifi.interface=wlan0 \
+    wifi.supplicant_scan_interval=15 \
     ro.secure=0 \
     persist.service.adb.enable=1
 
