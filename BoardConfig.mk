@@ -79,3 +79,6 @@ TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/class/android_usb/android0/f_mass_stora
 BOARD_PROVIDES_LIBRIL := true
 BOARD_MODEM_TYPE := xmm7260
 BOARD_RIL_HEADER_PATH := device/samsung/chagalllte/include
+
+# GPS: KitKat gpsd/HAL; Samsung GpsSvInfo/GpsCallbacks layout for the JNI
+BOARD_GPS_HEADER_PATH := device/samsung/chagalllte/include

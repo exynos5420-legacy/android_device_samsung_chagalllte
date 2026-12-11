@@ -94,3 +94,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.ril.telephony.mqanelements=6 \
     ro.ril.gprsclass=10 \
     ro.ril.hsxpa=1
+
+# GPS: KitKat gpsd + gps.default (PIE gpsd needs the bionic linker backport)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/bin/gpsd:system/bin/gpsd \
+    $(LOCAL_PATH)/prebuilt/hw/gps.default.so:system/lib/hw/gps.default.so \
+    $(LOCAL_PATH)/prebuilt/etc/gps.xml:system/etc/gps.xml \
+    $(LOCAL_PATH)/prebuilt/etc/gps.conf:system/etc/gps.conf \
+    frameworks/base/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml
