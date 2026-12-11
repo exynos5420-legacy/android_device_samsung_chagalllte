@@ -52,9 +52,16 @@ BOARD_KERNEL_CMDLINE := console=ttySAC2,115200 androidboot.hardware=universal542
 # Ramdisk
 TARGET_PROVIDES_INIT_RC := false
 
-# Graphics: no ICS Mali T628 userspace exists, use libagl + gralloc.default
+# Graphics: software GLES (libagl) until ICS boots. CHAGALLLTE_USE_MALI=true
+# (environment or here) lists the KitKat Mali blob in egl.cfg; it relies on
+# BOARD_USES_ANW_FENCE_COMPAT below.
+CHAGALLLTE_USE_MALI ?= false
 USE_OPENGL_RENDERER := false
+ifeq ($(CHAGALLLTE_USE_MALI),true)
+BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl-mali.cfg
+else
 BOARD_EGL_CFG := $(LOCAL_PATH)/configs/egl.cfg
+endif
 TARGET_USES_GL_VENDOR_EXTENSIONS := false
 
 # Lights (built from source)

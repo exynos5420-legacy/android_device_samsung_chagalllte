@@ -42,9 +42,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/vold.fstab:system/etc/vold.fstab
 
 # Graphics: libagl (software GLES) rendering into ion buffers from the
-# exynos5420 gralloc, posted by the ICS port of the exynos5 hwcomposer
+# exynos5420 gralloc, posted by the ICS port of the exynos5 hwcomposer.
+# egl.cfg comes from BOARD_EGL_CFG (CHAGALLLTE_USE_MALI in BoardConfig);
+# the Mali blob is installed either way and only used when listed there.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/egl.cfg:system/lib/egl/egl.cfg
+    $(VENDOR_PATH)/vendor/lib/egl/libGLES_mali.so:system/vendor/lib/egl/libGLES_mali.so \
+    $(VENDOR_PATH)/vendor/lib/libmalicore.bc:system/vendor/lib/libmalicore.bc
 
 PRODUCT_PACKAGES += \
     libion \
@@ -183,7 +186,7 @@ PRODUCT_PACKAGES += \
 
 # GPS: KitKat gpsd/HAL blobs; the GPS JNI uses the device gps.h
 # (BOARD_GPS_HEADER_PATH) for Samsung's GpsSvInfo layout
-# (gpsd, gps.default, gps.xml/gps.conf come from the vendor blob list)
+# (gpsd, gps.default, gps.xml/gps.conf: see the curated blob list below)
 PRODUCT_COPY_FILES += \
     frameworks/base/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml
 
@@ -194,3 +197,24 @@ PRODUCT_PACKAGES += \
 # Exynos OMX codec blobs (lib/omx) link against the resource manager
 PRODUCT_PACKAGES += \
     libExynosOMX_Resourcemanager
+
+# KitKat blobs not covered above (curated from chagalllte-vendor-blobs.mk:
+# not its drmserver, Widevine/HDCP, MobiCore or the ArcSoft camera-app libs)
+PRODUCT_COPY_FILES += \
+    $(VENDOR_PATH)/bin/gpsd:system/bin/gpsd \
+    $(VENDOR_PATH)/lib/hw/gps.default.so:system/lib/hw/gps.default.so \
+    $(VENDOR_PATH)/etc/gps.conf:system/etc/gps.conf \
+    $(VENDOR_PATH)/etc/gps.xml:system/etc/gps.xml \
+    $(VENDOR_PATH)/bin/lpm:system/bin/lpm \
+    $(VENDOR_PATH)/usr/idc/Synaptics_HID_TouchPad.idc:system/usr/idc/Synaptics_HID_TouchPad.idc \
+    $(VENDOR_PATH)/usr/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl
+
+# lpm charging animation/images
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(notdir $(wildcard $(VENDOR_PATH)/media/*)),$(VENDOR_PATH)/media/$(f):system/media/$(f))
+
+# Exynos MFC OMX codecs (load via libExynosOMX_Resourcemanager; stagefright
+# registration still to do)
+PRODUCT_COPY_FILES += \
+    $(foreach f,AVC.Decoder AVC.Encoder MPEG4.Decoder MPEG4.Encoder VP8.Decoder VP8.Encoder,\
+        $(VENDOR_PATH)/lib/omx/libOMX.Exynos.$(f).so:system/lib/omx/libOMX.Exynos.$(f).so)
