@@ -62,3 +62,6 @@ BOARD_WEXT_NO_COMBO_SCAN := true
 
 # libagl hands texture draws to copybit (FIMG2D) instead of pixelflinger
 TARGET_LIBAGL_USE_GRALLOC_COPYBITS := true
+# SurfaceFlinger draws the dim layer with a texture, which libagl can
+# then hand to copybit (plane alpha) instead of blending it in software
+BOARD_AVOID_DRAW_TEXTURE_EXTENSION := true
