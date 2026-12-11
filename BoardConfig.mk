@@ -32,7 +32,7 @@ BOARD_EGL_CFG := $(LOCAL_PATH)/egl.cfg
 
 BOARD_USES_GENERIC_AUDIO := false
 CHAGALLLTE_GB_AUDIO := true
-USE_CAMERA_STUB := true
+USE_CAMERA_STUB := false
 BOARD_HAVE_BLUETOOTH := true
 BOARD_HAVE_BLUETOOTH_BCM := true
 
@@ -82,3 +82,13 @@ BOARD_RIL_HEADER_PATH := device/samsung/chagalllte/include
 
 # GPS: KitKat gpsd/HAL; Samsung GpsSvInfo/GpsCallbacks layout for the JNI
 BOARD_GPS_HEADER_PATH := device/samsung/chagalllte/include
+
+# Exynos support libraries (hardware/samsung_slsi, CM9 port layout)
+TARGET_SOC := exynos5420
+TARGET_SLSI_VARIANT := insignal
+BOARD_USE_DMA_BUF := true
+
+# Camera: KitKat HAL1 blob under device camera/ libcamera wrapper; GB gralloc
+# accepts the Exynos-layout preview buffers the wrapper allocates
+BOARD_GRALLOC_EXYNOS_CAMERA_HANDLES := true
+BOARD_CAMERA_PREVIEW_RGB565 := true

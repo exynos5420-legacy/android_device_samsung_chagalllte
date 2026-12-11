@@ -97,6 +97,20 @@ on boot
     mkdir /data/system/gps 0771 system system
     chown system system /data/system/gps
 
+    # Camera: the KitKat HAL writes /data/CameraID.txt and fimc-is dumps
+    # the calibration to /data/cal_data.bin, both as media (CM9 port)
+    write /data/CameraID.txt ""
+    chown media media /data/CameraID.txt
+    chmod 0660 /data/CameraID.txt
+    write /data/cal_data.bin ""
+    chown media media /data/cal_data.bin
+    chmod 0664 /data/cal_data.bin
+    chown system radio /sys/class/camera/rear/rear_camfw
+    chown system radio /sys/class/camera/rear/rear_camtype
+    chown system radio /sys/class/camera/flash/rear_flash
+    chown system radio /sys/class/camera/front/front_camfw
+    chown system radio /sys/class/camera/front/front_camtype
+
     # Backlight / power
     chown system system /sys/class/backlight/panel/brightness
     chmod 0664 /sys/class/backlight/panel/brightness

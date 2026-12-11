@@ -102,3 +102,28 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/etc/gps.xml:system/etc/gps.xml \
     $(LOCAL_PATH)/prebuilt/etc/gps.conf:system/etc/gps.conf \
     frameworks/base/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml
+
+# Camera: KitKat HAL1 blob + Samsung libs under the GB libcamera wrapper
+PRODUCT_PACKAGES += \
+    libcamera \
+    libcsc \
+    libhwjpeg \
+    libion_exynos \
+    libion \
+    libexynosv4l2 \
+    libexynosutils \
+    libexynosgscaler \
+    libpower
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/hw/camera.universal5420.so:system/lib/hw/camera.universal5420.so \
+    $(foreach f,libexynoscamera.so libvdis.so libliveframework.so libarcsoft_nighthawk.so,\
+        $(LOCAL_PATH)/prebuilt/lib/$(f):system/lib/$(f)) \
+    frameworks/base/data/etc/android.hardware.camera.xml:system/etc/permissions/android.hardware.camera.xml \
+    frameworks/base/data/etc/android.hardware.camera.front.xml:system/etc/permissions/android.hardware.camera.front.xml \
+    frameworks/base/data/etc/android.hardware.camera.autofocus.xml:system/etc/permissions/android.hardware.camera.autofocus.xml
+
+# Firmware (camera fimc-is, MFC, audio DSP, BT patch)
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/prebuilt/firmware/*)),\
+        $(LOCAL_PATH)/prebuilt/firmware/$(f):system/vendor/firmware/$(f))
