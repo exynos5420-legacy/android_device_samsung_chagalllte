@@ -44,6 +44,14 @@ on post-fs-data
     setprop vold.post_fs_data_done 1
 
 on boot
+# Bluetooth (BlueZ): UART, rfkill and the bd_addr file for brcm_patchram_plus
+    setprop ro.bt.bdaddr_path "/efs/bluetooth/bt_addr"
+    chown bluetooth bluetooth /dev/ttySAC0
+    chmod 0660 /dev/ttySAC0
+    chmod 0660 /sys/class/rfkill/rfkill0/state
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
+
 # SENSORS
 # Accelerometer_sensor
     chown system radio /sys/class/sensors/accelerometer_sensor/raw_data
@@ -167,4 +175,16 @@ service hostapd_bin /system/bin/hostapd -dddd /data/misc/wifi/hostapd.conf
 service sensors_perms /system/bin/sh /system/etc/init.sensors.sh
     class main
     user root
+    oneshot
+
+# BCM4354: load the patchram and attach the H4 line discipline;
+# bluedroid's bt_enable() powers the chip via rfkill and starts this
+service hciattach /system/bin/brcm_patchram_plus --enable_hci --enable_lpm \
+    --no2bytes --tosleep=50000 --baudrate 3000000 --use_baudrate_for_download \
+    --patchram /system/vendor/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd \
+    /dev/ttySAC0
+    class main
+    user bluetooth
+    group bluetooth net_bt_admin
+    disabled
     oneshot

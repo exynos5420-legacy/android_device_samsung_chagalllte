@@ -64,7 +64,8 @@ TARGET_PROVIDES_LIBLIGHTS := true
 BOARD_USES_GENERIC_AUDIO := true
 
 # Bluetooth: ICS uses bluez; not wired up in phase 1
-BOARD_HAVE_BLUETOOTH := false
+BOARD_HAVE_BLUETOOTH := true
+BOARD_HAVE_BLUETOOTH_BCM := true
 
 # Camera: none in phase 1
 USE_CAMERA_STUB := true
