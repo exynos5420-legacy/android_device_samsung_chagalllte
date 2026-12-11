@@ -35,8 +35,7 @@ $(call inherit-product, build/target/product/full_base.mk)
 # Bluetooth (BlueZ): BCM4354 patchram over ttySAC0
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/bt_hciattach.sh:system/bin/bt_hciattach.sh \
-    $(LOCAL_PATH)/prebuilt/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd:system/vendor/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd \
-    frameworks/base/data/etc/android.hardware.bluetooth.xml:system/etc/permissions/android.hardware.bluetooth.xml
+    $(LOCAL_PATH)/prebuilt/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd:system/vendor/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd
 
 PRODUCT_PACKAGES += \
     brcm_patchram_plus
