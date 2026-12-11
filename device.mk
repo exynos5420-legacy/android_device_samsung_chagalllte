@@ -150,7 +150,13 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.adb.secure=0 \
     ro.debuggable=1
 
-$(call inherit-product, frameworks/base/build/tablet-dalvik-heap.mk)
+# Dalvik heap for 2560x1600 (bitmaps live in the Java heap; the ICS tablet
+# defaults, 48m growth limit, OOM launchers on full-screen bitmaps).
+# KitKat's xhdpi-2048 values.
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.heapstartsize=16m \
+    dalvik.vm.heapgrowthlimit=192m \
+    dalvik.vm.heapsize=512m
 
 # Sensors: KK HAL blob (needs only the FORTIFY entry points added to bionic)
 PRODUCT_COPY_FILES += \
