@@ -127,6 +127,18 @@ on post-fs
     chown system system /efs/wifi/.mac.info
     chmod 0664 /efs/wifi/.mac.info
 
+    # MobiCore registry + fingerprint templates (HAL in system_server)
+    mkdir /data/app/mcRegistry 0775 system system
+    mkdir /data/system/fingerprint 0700 system system
+
+# MobiCore t-base daemon: loads the crypto and TIMA secure drivers; the
+# fingerprint HAL opens the Validity trustlets through it
+service mobicore /system/bin/mcDriverDaemon \
+    -r /system/app/FFFFFFFF000000000000000000000001.drbin \
+    -r /system/app/mcRegistry/ffffffffd0000000000000000000000a.tlbin
+    user system
+    group system
+
 service wpa_supplicant /system/bin/wpa_supplicant -Dwext -iwlan0 \
     -c/data/misc/wifi/wpa_supplicant.conf
     socket wpa_wlan0 dgram 660 wifi wifi

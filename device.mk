@@ -151,3 +151,18 @@ PRODUCT_PACKAGES += \
     libOMX.Exynos.MPEG4.Decoder \
     libOMX.Exynos.AVC.Encoder \
     libOMX.Exynos.MPEG4.Encoder
+
+# Fingerprint: VFS61xx HAL + MobiCore t-base userspace (source built),
+# Validity trustlets from the stock firmware, framework FingerprintService
+PRODUCT_PACKAGES += \
+    fingerprint.universal5420 \
+    mcDriverDaemon \
+    libMcClient \
+    libMcRegistry \
+    fptest
+
+PRODUCT_COPY_FILES += \
+    frameworks/base/data/etc/android.hardware.fingerprint.xml:system/etc/permissions/android.hardware.fingerprint.xml \
+    vendor/samsung/chagalllte/proprietary/app/FFFFFFFF000000000000000000000001.drbin:system/app/FFFFFFFF000000000000000000000001.drbin \
+    $(foreach f,$(notdir $(wildcard vendor/samsung/chagalllte/proprietary/app/mcRegistry/*.tlbin)),\
+        vendor/samsung/chagalllte/proprietary/app/mcRegistry/$(f):system/app/mcRegistry/$(f))
