@@ -87,6 +87,9 @@ BOARD_GPS_HEADER_PATH := device/samsung/chagalllte/include
 TARGET_SOC := exynos5420
 TARGET_SLSI_VARIANT := insignal
 BOARD_USE_DMA_BUF := true
+# Exynos OMX: MFC tiled NV12 -> linear output on the GScaler (dmabuf) instead
+# of the CPU reading uncached MFC buffers
+BOARD_USE_CSC_HW := true
 
 # Camera: KitKat HAL1 blob under device camera/ libcamera wrapper; GB gralloc
 # accepts the Exynos-layout preview buffers the wrapper allocates
