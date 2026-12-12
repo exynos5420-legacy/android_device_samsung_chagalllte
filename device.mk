@@ -127,3 +127,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/prebuilt/firmware/*)),\
         $(LOCAL_PATH)/prebuilt/firmware/$(f):system/vendor/firmware/$(f))
+
+# Exynos MFC OMX (hardware/samsung_slsi/openmax) + stagefright plugin
+PRODUCT_PACKAGES += \
+    libstagefrighthw \
+    libExynosOMX_Core \
+    libExynosOMX_Resourcemanager \
+    libOMX.Exynos.AVC.Decoder \
+    libOMX.Exynos.MPEG4.Decoder \
+    libOMX.Exynos.AVC.Encoder \
+    libOMX.Exynos.MPEG4.Encoder
