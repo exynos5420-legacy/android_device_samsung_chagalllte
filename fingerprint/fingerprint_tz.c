@@ -38,6 +38,9 @@
 #include <dlfcn.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
+#ifndef PAGE_SIZE
+#define PAGE_SIZE 4096
+#endif
 
 #include "fingerprint_tz.h"
 #include "fp_chagall.h"
@@ -1019,15 +1022,29 @@ mcUuid_t ta_uuid = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0e };
 
 
+/*
+ * Bulk buffers get pages of their own: MobiCore maps whole pages to the
+ * secure world, which does cache maintenance on them. A malloc() block
+ * shares its first and last page (and cache lines) with other heap data,
+ * which that corrupts. Modern allocators mmap blocks this big anyway; GB's
+ * dlmalloc keeps blocks under 256 KiB in the heap.
+ */
+static uint32_t bulk_size(uint32_t size) {
+    return (size + PAGE_SIZE - 1) & ~(PAGE_SIZE - 1);
+}
+
 /* Allocates and maps one bulk buffer of the trustlet session. */
 static int map_bulk(uint8_t **buf, uint32_t *addr, uint32_t *len, mcBulkMap_t *map,
                     uint32_t size) {
-    *buf = malloc(size);
-    if (*buf == NULL) {
+    void *p = mmap(NULL, bulk_size(size), PROT_READ | PROT_WRITE,
+                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (p == MAP_FAILED) {
+        *buf = NULL;
         return -1;
     }
+    *buf = p;
     if (mcMap(&tz.ta_session, *buf, size, map) != MC_DRV_OK) {
-        free(*buf);
+        munmap(*buf, bulk_size(size));
         *buf = NULL;
         return -1;
     }
@@ -1041,7 +1058,7 @@ static void unmap_bulk(uint8_t **buf, uint32_t *addr, uint32_t *len, mcBulkMap_t
         return;
     }
     mcUnmap(&tz.ta_session, *buf, map);
-    free(*buf);
+    munmap(*buf, bulk_size(*len));
     *buf = NULL;
     *addr = 0;
     *len = 0;
