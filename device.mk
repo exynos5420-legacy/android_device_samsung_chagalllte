@@ -44,6 +44,20 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     copybit.exynos5
 
+# GPU (CHAGALLLTE_USE_MALI, see BoardConfig.mk): gralloc.exynos5 replaces
+# the stock gralloc when installed (ro.board.platform=exynos5)
+CHAGALLLTE_USE_MALI ?= true
+ifeq ($(CHAGALLLTE_USE_MALI),true)
+PRODUCT_PACKAGES += \
+    gralloc.exynos5 \
+    libGLES_mali \
+    libuk
+PRODUCT_COPY_FILES += \
+    device/samsung/chagalllte/prebuilt/mali/libmalicore.bc:system/vendor/lib/libmalicore.bc
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.opengles.version=131072
+endif
+
 # Keys: home button (KEY_HOMEPAGE) and touch keys (recents -> MENU)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \

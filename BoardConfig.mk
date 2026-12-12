@@ -26,9 +26,17 @@ BOARD_KERNEL_CMDLINE := console=ttySAC2,115200 androidboot.hardware=universal542
 # Own init.rc: GB's mounts yaffs2/MTD
 TARGET_PROVIDES_INIT_RC := true
 
-# Software GL (libagl) to start with; fb0 has a double-height virtual
-# screen, so the stock gralloc pans between two buffers
+# GPU: the KitKat Mali-T628 blob (device mali/) on gralloc.exynos5 (ION
+# buffers, posts to the DECON itself), with the KitKat ANativeWindow ABI.
+# CHAGALLLTE_USE_MALI=false: software GL (libagl) on the stock gralloc, which
+# pans fb0's double-height virtual screen.
+CHAGALLLTE_USE_MALI ?= true
+ifeq ($(CHAGALLLTE_USE_MALI),true)
+BOARD_EGL_CFG := $(LOCAL_PATH)/egl-mali.cfg
+BOARD_USES_ANW_FENCE_COMPAT := true
+else
 BOARD_EGL_CFG := $(LOCAL_PATH)/egl.cfg
+endif
 
 BOARD_USES_GENERIC_AUDIO := false
 CHAGALLLTE_GB_AUDIO := true
