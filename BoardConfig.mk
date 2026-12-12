@@ -127,6 +127,9 @@ BOARD_GPS_HEADER_PATH := device/samsung/chagalllte/include
 
 # KitKat Mali GLES blob: KitKat fence entry points on ICS ANativeWindow
 BOARD_USES_ANW_FENCE_COMPAT := true
+# No implicit cross-process sync in the KitKat Mali driver or on FIMD overlays:
+# never hand the producer the buffer that is on screen
+BOARD_NO_ALLOW_DEQUEUE_CURRENT_BUFFER := true
 
 # AOSP charger: the kernel also registers sec-fuelgauge as a Battery supply
 BOARD_BATTERY_DEVICE_NAME := battery
