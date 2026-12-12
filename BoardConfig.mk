@@ -90,6 +90,9 @@ BOARD_USE_DMA_BUF := true
 # Exynos OMX: MFC tiled NV12 -> linear output on the GScaler (dmabuf) instead
 # of the CPU reading uncached MFC buffers
 BOARD_USE_CSC_HW := true
+# stagefright: MP4 presentation timestamps; the MFC returns B-frame streams in
+# display order, and with decode timestamps every other frame looked late
+BOARD_USE_MP4_CTTS := true
 
 # Camera: KitKat HAL1 blob under device camera/ libcamera wrapper; GB gralloc
 # accepts the Exynos-layout preview buffers the wrapper allocates
