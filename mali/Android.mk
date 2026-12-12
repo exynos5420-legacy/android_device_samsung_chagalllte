@@ -20,7 +20,7 @@ LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_PATH := $(TARGET_OUT)/vendor/lib/egl
 LOCAL_REQUIRED_MODULES := libuk
 include $(BUILD_SYSTEM)/base_rules.mk
-MALI_BLOB := $(LOCAL_PATH)/../prebuilt/mali/libGLES_mali.so
+MALI_BLOB := vendor/samsung/chagalllte/proprietary/mali/libGLES_mali.so
 $(LOCAL_BUILT_MODULE): PRIVATE_SCRIPT := $(LOCAL_PATH)/patch_needed.py
 $(LOCAL_BUILT_MODULE): $(MALI_BLOB) $(LOCAL_PATH)/patch_needed.py
 	@echo "Patch Mali blob: $@"

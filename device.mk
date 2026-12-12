@@ -12,8 +12,8 @@ PRODUCT_COPY_FILES += \
     frameworks/base/data/etc/android.hardware.wifi.xml:system/etc/permissions/android.hardware.wifi.xml
 
 PRODUCT_COPY_FILES += \
-    $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/prebuilt/wifi/*)),\
-        $(LOCAL_PATH)/prebuilt/wifi/$(f):system/etc/wifi/$(f))
+    $(foreach f,$(notdir $(wildcard vendor/samsung/chagalllte/proprietary/wifi/*)),\
+        vendor/samsung/chagalllte/proprietary/wifi/$(f):system/etc/wifi/$(f))
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=320 \
@@ -35,7 +35,7 @@ $(call inherit-product, build/target/product/full_base.mk)
 # Bluetooth (BlueZ): BCM4354 patchram over ttySAC0
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/bt_hciattach.sh:system/bin/bt_hciattach.sh \
-    $(LOCAL_PATH)/prebuilt/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd:system/vendor/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd
+    vendor/samsung/chagalllte/proprietary/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd:system/vendor/firmware/BT_FW_VER_BCM4354_003.001.012.0184.0286_Chagall_WIFI_ORC.hcd
 
 PRODUCT_PACKAGES += \
     brcm_patchram_plus
@@ -53,7 +53,7 @@ PRODUCT_PACKAGES += \
     libGLES_mali \
     libuk
 PRODUCT_COPY_FILES += \
-    device/samsung/chagalllte/prebuilt/mali/libmalicore.bc:system/vendor/lib/libmalicore.bc
+    vendor/samsung/chagalllte/proprietary/mali/libmalicore.bc:system/vendor/lib/libmalicore.bc
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.opengles.version=131072
 endif
@@ -73,9 +73,9 @@ PRODUCT_PACKAGES += \
 
 # Sensors: KitKat sensors HAL blob (BMI055, AK09911C, CM3323)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/hw/sensors.universal5420.so:system/lib/hw/sensors.universal5420.so \
+    vendor/samsung/chagalllte/proprietary/hw/sensors.universal5420.so:system/lib/hw/sensors.universal5420.so \
     $(LOCAL_PATH)/configs/init.sensors.sh:system/etc/init.sensors.sh \
-    $(LOCAL_PATH)/prebuilt/lib/libak09911c.so:system/lib/libak09911c.so
+    vendor/samsung/chagalllte/proprietary/lib/libak09911c.so:system/lib/libak09911c.so
 
 # Storage: GBSDCARD as /mnt/sdcard via vold
 PRODUCT_COPY_FILES += \
@@ -94,9 +94,9 @@ PRODUCT_PACKAGES += \
     libsecril-client-sap
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/lib/libsec-ril.so:system/lib/libsec-ril.so \
-    $(LOCAL_PATH)/prebuilt/lib/libsecnativefeature.so:system/lib/libsecnativefeature.so \
-    $(LOCAL_PATH)/prebuilt/sbin/cbd:root/sbin/cbd \
+    vendor/samsung/chagalllte/proprietary/lib/libsec-ril.so:system/lib/libsec-ril.so \
+    vendor/samsung/chagalllte/proprietary/lib/libsecnativefeature.so:system/lib/libsecnativefeature.so \
+    vendor/samsung/chagalllte/proprietary/sbin/cbd:root/sbin/cbd \
     $(LOCAL_PATH)/rootdir/init.baseband.rc:root/init.baseband.rc \
     frameworks/base/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml
 
@@ -111,10 +111,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # GPS: KitKat gpsd + gps.default (PIE gpsd needs the bionic linker backport)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/bin/gpsd:system/bin/gpsd \
-    $(LOCAL_PATH)/prebuilt/hw/gps.default.so:system/lib/hw/gps.default.so \
-    $(LOCAL_PATH)/prebuilt/etc/gps.xml:system/etc/gps.xml \
-    $(LOCAL_PATH)/prebuilt/etc/gps.conf:system/etc/gps.conf \
+    vendor/samsung/chagalllte/proprietary/bin/gpsd:system/bin/gpsd \
+    vendor/samsung/chagalllte/proprietary/hw/gps.default.so:system/lib/hw/gps.default.so \
+    vendor/samsung/chagalllte/proprietary/etc/gps.xml:system/etc/gps.xml \
+    vendor/samsung/chagalllte/proprietary/etc/gps.conf:system/etc/gps.conf \
     frameworks/base/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml
 
 # Camera: KitKat HAL1 blob + Samsung libs under the GB libcamera wrapper
@@ -130,17 +130,17 @@ PRODUCT_PACKAGES += \
     libpower
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/hw/camera.universal5420.so:system/lib/hw/camera.universal5420.so \
+    vendor/samsung/chagalllte/proprietary/hw/camera.universal5420.so:system/lib/hw/camera.universal5420.so \
     $(foreach f,libexynoscamera.so libvdis.so libliveframework.so libarcsoft_nighthawk.so,\
-        $(LOCAL_PATH)/prebuilt/lib/$(f):system/lib/$(f)) \
+        vendor/samsung/chagalllte/proprietary/lib/$(f):system/lib/$(f)) \
     frameworks/base/data/etc/android.hardware.camera.xml:system/etc/permissions/android.hardware.camera.xml \
     frameworks/base/data/etc/android.hardware.camera.front.xml:system/etc/permissions/android.hardware.camera.front.xml \
     frameworks/base/data/etc/android.hardware.camera.autofocus.xml:system/etc/permissions/android.hardware.camera.autofocus.xml
 
 # Firmware (camera fimc-is, MFC, audio DSP, BT patch)
 PRODUCT_COPY_FILES += \
-    $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/prebuilt/firmware/*)),\
-        $(LOCAL_PATH)/prebuilt/firmware/$(f):system/vendor/firmware/$(f))
+    $(foreach f,$(notdir $(wildcard vendor/samsung/chagalllte/proprietary/firmware/*)),\
+        vendor/samsung/chagalllte/proprietary/firmware/$(f):system/vendor/firmware/$(f))
 
 # Exynos MFC OMX (hardware/samsung_slsi/openmax) + stagefright plugin
 PRODUCT_PACKAGES += \
