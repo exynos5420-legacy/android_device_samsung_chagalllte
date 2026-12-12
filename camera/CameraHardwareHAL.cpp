@@ -111,7 +111,8 @@ public:
 
     CameraHardwareHAL(int id)
         : mShim(NULL), mNotifyCb(NULL), mDataCb(NULL), mDataCbTs(NULL),
-          mUser(NULL), mPreviewFrameMsg(false), mPreviewW(0), mPreviewH(0)
+          mUser(NULL), mPreviewFrameMsg(false), mPictureTaken(false),
+          mPreviewW(0), mPreviewH(0)
     {
         cam_shim_callbacks cb;
         cb.notify = notify;
@@ -163,6 +164,13 @@ public:
     }
 
     virtual status_t startPreview() {
+        if (mPictureTaken) {
+            /* HAL1 (GB) semantics: takePicture() ended the preview. The
+             * KitKat HAL may still run its own, so restart it cleanly. */
+            mPictureTaken = false;
+            if (cam_shim_preview_enabled(mShim))
+                cam_shim_stop_preview(mShim);
+        }
         CameraParameters params = getParameters();
         int w, h;
         params.getPreviewSize(&w, &h);
@@ -184,8 +192,16 @@ public:
     virtual bool useOverlay() { return false; }
     virtual status_t setOverlay(const sp<Overlay> &overlay) { return BAD_VALUE; }
 
-    virtual void stopPreview() { cam_shim_stop_preview(mShim); }
-    virtual bool previewEnabled() { return cam_shim_preview_enabled(mShim); }
+    virtual void stopPreview() {
+        mPictureTaken = false;
+        cam_shim_stop_preview(mShim);
+    }
+    /* After takePicture() GB expects the preview to be off: CameraService
+     * refuses setDisplayOrientation() while it runs, and the camera app
+     * restarts the preview without stopping it first. */
+    virtual bool previewEnabled() {
+        return !mPictureTaken && cam_shim_preview_enabled(mShim);
+    }
 
     virtual status_t startRecording() {
         return cam_shim_start_recording(mShim) == 0 ? NO_ERROR : UNKNOWN_ERROR;
@@ -213,7 +229,10 @@ public:
         return cam_shim_cancel_auto_focus(mShim) == 0 ? NO_ERROR : UNKNOWN_ERROR;
     }
     virtual status_t takePicture() {
-        return cam_shim_take_picture(mShim) == 0 ? NO_ERROR : UNKNOWN_ERROR;
+        if (cam_shim_take_picture(mShim) != 0)
+            return UNKNOWN_ERROR;
+        mPictureTaken = true;
+        return NO_ERROR;
     }
     virtual status_t cancelPicture() {
         return cam_shim_cancel_picture(mShim) == 0 ? NO_ERROR : UNKNOWN_ERROR;
@@ -287,6 +306,7 @@ private:
     data_callback_timestamp mDataCbTs;
     void *mUser;
     volatile bool mPreviewFrameMsg;
+    bool mPictureTaken;     /* preview counts as stopped until restarted */
     int mPreviewW, mPreviewH;
     sp<MemoryHeapBase> mPreviewHeap;
     Vector< sp<MemoryBase> > mPreviewBuffers;

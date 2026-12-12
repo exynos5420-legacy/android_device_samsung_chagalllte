@@ -62,6 +62,10 @@ struct cam_shim {
     uint8_t *heap;
     int heap_w, heap_h;
     unsigned int heap_count, heap_next;
+
+    /* cached copy of the current (uncached) preview buffer */
+    uint8_t *scratch;
+    size_t scratch_size;
 };
 
 static camera_module_t *get_module(void)
@@ -292,18 +296,39 @@ static struct cam_buf *find_buf(cam_shim *s, buffer_handle_t *buffer)
     return NULL;
 }
 
-static inline uint16_t rgb565(int y, int u, int v)
+/*
+ * Table-driven BT.601 conversion: luma scale, the chroma terms (once per
+ * 2x2 block) and the clamp + 5/6/5 packing come from tables, as the
+ * per-pixel multiplies and clamps cost ~40 ms a 1440x1080 frame.
+ */
+#define CLIP_OFF 512   /* table index offset for negative values */
+static int32_t y_tab[256];
+static int32_t rv_tab[256], gu_tab[256], gv_tab[256], bu_tab[256];
+static uint16_t r_tab[1024 + 256], g_tab[1024 + 256], b_tab[1024 + 256];
+static pthread_once_t tab_once = PTHREAD_ONCE_INIT;
+
+static void init_tables(void)
 {
-    /* BT.601 limited range, 10-bit fixed point */
-    int c = (y - 16) * 1192;
-    int r = (c + 1634 * v) >> 10;
-    int g = (c - 833 * v - 400 * u) >> 10;
-    int b = (c + 2066 * u) >> 10;
-    if (r < 0) r = 0; else if (r > 255) r = 255;
-    if (g < 0) g = 0; else if (g > 255) g = 255;
-    if (b < 0) b = 0; else if (b > 255) b = 255;
-    return (uint16_t) (((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+    int i;
+    for (i = 0; i < 256; i++) {
+        y_tab[i] = (i - 16) * 1192;
+        rv_tab[i] = 1634 * (i - 128);
+        gv_tab[i] = -833 * (i - 128);
+        gu_tab[i] = -400 * (i - 128);
+        bu_tab[i] = 2066 * (i - 128);
+    }
+    for (i = 0; i < 1024 + 256; i++) {
+        int v = i - CLIP_OFF;
+        if (v < 0) v = 0; else if (v > 255) v = 255;
+        r_tab[i] = (uint16_t) ((v >> 3) << 11);
+        g_tab[i] = (uint16_t) ((v >> 2) << 5);
+        b_tab[i] = (uint16_t) (v >> 3);
+    }
 }
+
+#define PIX(yv) (r_tab[(((yv) + rv) >> 10) + CLIP_OFF] | \
+                 g_tab[(((yv) + guv) >> 10) + CLIP_OFF] | \
+                 b_tab[(((yv) + bu) >> 10) + CLIP_OFF])
 
 /* NV21M (two planes, padded rows) -> RGB565 heap slot (GB's CameraService
  * registers the heap as RGB565: BOARD_CAMERA_PREVIEW_RGB565) */
@@ -315,22 +340,45 @@ static void copy_frame(cam_shim *s, struct cam_buf *b)
 
     if (!s->heap || w > s->width || h > s->height)
         return;
+    pthread_once(&tab_once, init_tables);
     slot = s->heap_next;
     s->heap_next = (slot + 1) % s->heap_count;
     dst = (uint16_t *) (s->heap + (size_t) slot * w * h * 2);
+
+    /*
+     * The preview buffers are uncached ION memory: byte reads from them cost
+     * a bus access each (~370 ms a 1440x1080 frame). Copy the planes into a
+     * cached scratch buffer with burst reads first, then convert from there.
+     */
+    {
+        size_t luma = (size_t) s->stride * h;
+        size_t chroma = (size_t) s->stride * (h / 2);
+        if (s->scratch_size < luma + chroma) {
+            free(s->scratch);
+            s->scratch = malloc(luma + chroma);
+            s->scratch_size = s->scratch ? luma + chroma : 0;
+            if (!s->scratch)
+                return;
+        }
+        memcpy(s->scratch, b->base[0], luma);
+        memcpy(s->scratch + luma, b->base[1], chroma);
+    }
+
     for (row = 0; row < h; row += 2) {
-        const uint8_t *y0 = (const uint8_t *) b->base[0] + row * s->stride;
+        const uint8_t *y0 = s->scratch + row * s->stride;
         const uint8_t *y1 = y0 + s->stride;
-        const uint8_t *vu = (const uint8_t *) b->base[1] + (row / 2) * s->stride;
+        const uint8_t *vu = s->scratch + (size_t) s->stride * h + (row / 2) * s->stride;
         uint16_t *d0 = dst + row * w;
         uint16_t *d1 = d0 + w;
         for (col = 0; col < w; col += 2) {
-            int v = vu[col] - 128;          /* NV21: V first */
-            int u = vu[col + 1] - 128;
-            d0[col] = rgb565(y0[col], u, v);
-            d0[col + 1] = rgb565(y0[col + 1], u, v);
-            d1[col] = rgb565(y1[col], u, v);
-            d1[col + 1] = rgb565(y1[col + 1], u, v);
+            const int v = vu[col], u = vu[col + 1];   /* NV21: V first */
+            const int32_t rv = rv_tab[v];
+            const int32_t guv = gu_tab[u] + gv_tab[v];
+            const int32_t bu = bu_tab[u];
+            d0[col] = PIX(y_tab[y0[col]]);
+            d0[col + 1] = PIX(y_tab[y0[col + 1]]);
+            d1[col] = PIX(y_tab[y1[col]]);
+            d1[col + 1] = PIX(y_tab[y1[col + 1]]);
         }
     }
     if (s->cb.preview_frame)
@@ -459,6 +507,7 @@ void cam_shim_close(cam_shim *s)
     free_bufs(s);
     pthread_mutex_unlock(&s->lock);
     ion_client_destroy(s->ion_client);
+    free(s->scratch);
     if (g_cb == &s->cb)
         g_cb = NULL;
     free(s);

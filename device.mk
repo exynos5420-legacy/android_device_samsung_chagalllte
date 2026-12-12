@@ -173,3 +173,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     frameworks/base/data/etc/android.hardware.consumerir.xml:system/etc/permissions/android.hardware.consumerir.xml
+
+# Camcorder/JPEG profiles for both cameras (GB-safe qualities only)
+PRODUCT_COPY_FILES += \
+    device/samsung/chagalllte/configs/media_profiles.xml:system/etc/media_profiles.xml
