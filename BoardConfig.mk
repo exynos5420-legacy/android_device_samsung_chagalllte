@@ -102,6 +102,10 @@ BOARD_USE_CSC_HW := true
 # display order, and with decode timestamps every other frame looked late
 BOARD_USE_MP4_CTTS := true
 
+# Autosleep kernel: SurfaceFlinger powers the panel down on screen off (the
+# s3c-fb driver holds a wakeup source while the panel is on)
+BOARD_FB_BLANK_ON_SCREEN_OFF := true
+
 # Camera: KitKat HAL1 blob under device camera/ libcamera wrapper; GB gralloc
 # accepts the Exynos-layout preview buffers the wrapper allocates
 BOARD_GRALLOC_EXYNOS_CAMERA_HANDLES := true
