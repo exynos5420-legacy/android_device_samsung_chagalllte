@@ -177,3 +177,7 @@ PRODUCT_COPY_FILES += \
 # Camcorder/JPEG profiles for both cameras (GB-safe qualities only)
 PRODUCT_COPY_FILES += \
     device/samsung/chagalllte/configs/media_profiles.xml:system/etc/media_profiles.xml
+
+# Off-mode charging: AOSP charger (ICS backport) with its frames
+PRODUCT_PACKAGES += \
+    charger

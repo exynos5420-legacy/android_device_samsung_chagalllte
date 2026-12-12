@@ -195,3 +195,12 @@ service cpboot-daemon /sbin/cbd -d -txmm7160 -bh -mh -p 13
 service gpsd /system/bin/gpsd -c /system/etc/gps.xml
     user gps
     group system inet net_raw
+
+# Off-mode charging: for androidboot.mode=charger our init (system/core,
+# ICS backport) skips the fs and boot triggers and runs "charger" instead
+on charger
+    class_start charger
+
+# AOSP charger (system/core/charger, static in the ramdisk)
+service charger /charger
+    class charger

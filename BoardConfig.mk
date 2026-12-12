@@ -110,3 +110,12 @@ BOARD_FB_BLANK_ON_SCREEN_OFF := true
 # accepts the Exynos-layout preview buffers the wrapper allocates
 BOARD_GRALLOC_EXYNOS_CAMERA_HANDLES := true
 BOARD_CAMERA_PREVIEW_RGB565 := true
+
+# Off-mode charging: AOSP charger (system/core/charger, GB backport); the
+# kernel also registers sec-fuelgauge as a Battery supply, so name ours
+BOARD_BATTERY_DEVICE_NAME := battery
+# minui (charger) draws BGRA on fb0
+TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
+# charger frames in the style of the status bar battery (charger/, made by
+# make_charger_frames.py)
+BOARD_CHARGER_RES := device/samsung/chagalllte/charger/images
