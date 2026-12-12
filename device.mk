@@ -166,3 +166,10 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/chagalllte/proprietary/app/FFFFFFFF000000000000000000000001.drbin:system/app/FFFFFFFF000000000000000000000001.drbin \
     $(foreach f,$(notdir $(wildcard vendor/samsung/chagalllte/proprietary/app/mcRegistry/*.tlbin)),\
         vendor/samsung/chagalllte/proprietary/app/mcRegistry/$(f):system/app/mcRegistry/$(f))
+
+# Consumer IR (iCE40 FPGA IR blaster): HAL + framework ConsumerIrService
+PRODUCT_PACKAGES += \
+    consumerir.universal5420
+
+PRODUCT_COPY_FILES += \
+    frameworks/base/data/etc/android.hardware.consumerir.xml:system/etc/permissions/android.hardware.consumerir.xml

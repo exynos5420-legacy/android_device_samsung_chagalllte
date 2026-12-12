@@ -111,6 +111,11 @@ on boot
     chown system radio /sys/class/camera/front/front_camfw
     chown system radio /sys/class/camera/front/front_camtype
 
+    # IR blaster (iCE40 FPGA): written by system_server's ConsumerIrService
+    chown system system /sys/class/sec/sec_ir/ir_send
+    chown system system /sys/class/sec/sec_ir/ir_send_result
+    chmod 0660 /sys/class/sec/sec_ir/ir_send
+
     # Backlight / power
     chown system system /sys/class/backlight/panel/brightness
     chmod 0664 /sys/class/backlight/panel/brightness
