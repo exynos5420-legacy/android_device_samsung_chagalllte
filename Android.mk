@@ -24,5 +24,7 @@ ifeq ($(TARGET_DEVICE),chagalllte)
 include $(LOCAL_PATH)/liblights/Android.mk
 include device/samsung/chagalllte/audio-ics/Android.mk
 include device/samsung/chagalllte/mali/Android.mk
+include device/samsung/chagalllte/fingerprint/Android.mk
+include device/samsung/chagalllte/consumerir/Android.mk
 
 endif

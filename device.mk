@@ -240,3 +240,27 @@ PRODUCT_COPY_FILES += \
     $(VENDOR_PATH)/usr/idc/Synaptics_HID_TouchPad.idc:system/usr/idc/Synaptics_HID_TouchPad.idc \
     $(VENDOR_PATH)/usr/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl
 
+
+# Fingerprint: VFS61xx HAL + MobiCore t-base userspace (source built),
+# Validity trustlets from the Marshmallow stock firmware (match the TEE),
+# framework FingerprintService
+PRODUCT_PACKAGES += \
+    fingerprint.universal5420 \
+    mcDriverDaemon \
+    libMcClient \
+    libMcRegistry \
+    fptest
+
+PRODUCT_COPY_FILES += \
+    frameworks/base/data/etc/android.hardware.fingerprint.xml:system/etc/permissions/android.hardware.fingerprint.xml \
+    vendor/samsung/chagalllte/proprietary/app/FFFFFFFF000000000000000000000001.drbin:system/app/FFFFFFFF000000000000000000000001.drbin \
+    $(foreach f,ffffffff00000000000000000000000e ffffffffd0000000000000000000000a ffffffffd0000000000000000000000e,\
+        vendor/samsung/chagalllte/proprietary/app/mcRegistry/$(f).tlbin:system/app/mcRegistry/$(f).tlbin)
+
+# Consumer IR (iCE40 FPGA IR blaster): HAL + framework ConsumerIrService
+PRODUCT_PACKAGES += \
+    consumerir.universal5420
+
+PRODUCT_COPY_FILES += \
+    frameworks/base/data/etc/android.hardware.consumerir.xml:system/etc/permissions/android.hardware.consumerir.xml
+

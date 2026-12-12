@@ -52,9 +52,28 @@ on post-fs-data
     chown system system /efs/wifi/.mac.info
     chmod 0664 /efs/wifi/.mac.info
 
+    # MobiCore registry + fingerprint templates (HAL in system_server)
+    mkdir /data/app/mcRegistry 0775 system system
+    mkdir /data/system 0775 system system
+    mkdir /data/system/fingerprint 0700 system system
+
     setprop vold.post_fs_data_done 1
 
+# MobiCore t-base daemon: loads the crypto and TIMA secure drivers; the
+# fingerprint HAL opens the Validity trustlets through it
+service mobicore /system/bin/mcDriverDaemon \
+    -r /system/app/FFFFFFFF000000000000000000000001.drbin \
+    -r /system/app/mcRegistry/ffffffffd0000000000000000000000a.tlbin
+    class main
+    user system
+    group system
+
 on boot
+    # IR blaster (iCE40 FPGA): written by system_server's ConsumerIrService
+    chown system system /sys/class/sec/sec_ir/ir_send
+    chown system system /sys/class/sec/sec_ir/ir_send_result
+    chmod 0660 /sys/class/sec/sec_ir/ir_send
+
 # GPS (KitKat gpsd + gps.default blobs)
     chown root system /dev/ttySAC1
     chmod 0660 /dev/ttySAC1

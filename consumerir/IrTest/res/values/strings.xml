@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An APK without resources breaks the CM7 theme engine (theme string
+     block cookie points past the loaded tables), so IrTest carries one. -->
+<resources>
+    <string name="app_name">IR Test</string>
+</resources>
