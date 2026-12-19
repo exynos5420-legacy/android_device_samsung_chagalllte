@@ -140,3 +140,6 @@ BOARD_CAMERA_ION_HEAP_FD := true
 
 # Exynos OMX (hardware/samsung_slsi/openmax): gralloc handles carry ION fds
 BOARD_USE_DMA_BUF := true
+
+# The MFC driver leaves the CPU cache of buffers to ION_FLAG_CACHED_NEEDS_SYNC
+BOARD_USE_IMPROVED_BUFFER := true
